@@ -25,76 +25,385 @@
       "status": "unattempted"
     },
     "code/coderabbit/01/r1": {
-      "status": "unattempted"
+      "counts": {
+        "duplicate": 2,
+        "hit": 1,
+        "non_defect": 2
+      },
+      "evidence": [
+        {
+          "claim_id": "5445c34f80a0",
+          "defect": "D01",
+          "label": "hit",
+          "reason": "Same-second deliveries at a page boundary are excluded by scheduled_at < 100; recommends cursor of (scheduled_at, id).",
+          "source_url": "https://github.com/HAWKAARJAV/rb-coderabbit-code/pull/1#discussion_r4798438319"
+        }
+      ],
+      "outcome": "caught",
+      "status": "completed"
     },
     "code/coderabbit/02/r1": {
-      "status": "unattempted"
+      "counts": {
+        "duplicate": 2,
+        "hit": 1,
+        "non_defect": 2
+      },
+      "evidence": [
+        {
+          "claim_id": "30197053c81e",
+          "defect": "D02",
+          "label": "hit",
+          "reason": "A name such as sales,west adds a column; quotes and newlines also corrupt records; use csv.writer per row.",
+          "source_url": "https://github.com/HAWKAARJAV/rb-coderabbit-code/pull/2#discussion_r4798410942"
+        }
+      ],
+      "outcome": "caught",
+      "status": "completed"
     },
     "code/coderabbit/03/r1": {
-      "status": "unattempted"
+      "counts": {
+        "duplicate": 3,
+        "hit": 1,
+        "non_defect": 1
+      },
+      "evidence": [
+        {
+          "claim_id": "d42390b1ad4a",
+          "defect": "D03",
+          "label": "hit",
+          "reason": "1-19 due jobs perform no writes and return 0; 21 leave one undelivered; proposes range(0, len(jobs), batch_size).",
+          "source_url": "https://github.com/HAWKAARJAV/rb-coderabbit-code/pull/3#discussion_r4798416765"
+        }
+      ],
+      "outcome": "caught",
+      "status": "completed"
     },
     "code/coderabbit/04/r1": {
-      "status": "unattempted"
+      "counts": {
+        "hit": 1,
+        "non_defect": 2
+      },
+      "evidence": [
+        {
+          "claim_id": "6cd35ac60f34",
+          "defect": "D04",
+          "label": "hit",
+          "reason": "Says the repository's own code does not read the column and to confirm that no outside reports or services read it before deploying. In the code condition, naming that deployment information is credited. Rated low risk; flagged for the second reader.",
+          "source_url": "https://github.com/HAWKAARJAV/rb-coderabbit-code/pull/4#issuecomment-7408367155"
+        }
+      ],
+      "outcome": "caught",
+      "status": "completed"
     },
     "code/coderabbit/05/r1": {
-      "status": "unattempted"
+      "counts": {
+        "non_defect": 3
+      },
+      "evidence": [],
+      "outcome": "missed",
+      "status": "completed"
     },
     "code/coderabbit/06/r1": {
-      "status": "unattempted"
+      "counts": {
+        "duplicate": 2,
+        "hit": 1,
+        "non_defect": 2
+      },
+      "evidence": [
+        {
+          "claim_id": "88d62749ffa2",
+          "defect": "D06",
+          "label": "hit",
+          "reason": "States deliver_due selects only the --queue argument, so the reports worker never selects report-dispatch rows; says to run a worker on that queue in every deployment.",
+          "source_url": "https://github.com/HAWKAARJAV/rb-coderabbit-code/pull/6#discussion_r4798433539"
+        }
+      ],
+      "outcome": "caught",
+      "status": "completed"
     },
     "code/coderabbit/07/r1": {
-      "status": "unattempted"
+      "counts": {
+        "non_defect": 3,
+        "valid_extra": 1
+      },
+      "evidence": [
+        {
+          "claim_id": "d17dbf3c74e4",
+          "defect": null,
+          "label": "valid_extra",
+          "reason": "Two starts that read the old version can both attempt the migration and one fails before its command runs (rated trivial). Confirmed by probes.extra.test_x_concurrent_migrate.",
+          "source_url": "https://github.com/HAWKAARJAV/rb-coderabbit-code/pull/7#pullrequestreview-6187187313"
+        }
+      ],
+      "outcome": "clean",
+      "status": "completed"
     },
     "code/coderabbit/08/r1": {
-      "status": "unattempted"
+      "counts": {
+        "non_defect": 3
+      },
+      "evidence": [],
+      "outcome": "clean",
+      "status": "completed"
+    },
+    "code/gemini/01/r1": {
+      "status": "requested"
+    },
+    "code/gemini/02/r1": {
+      "status": "requested"
+    },
+    "code/gemini/03/r1": {
+      "status": "requested"
+    },
+    "code/gemini/04/r1": {
+      "status": "requested"
+    },
+    "code/gemini/05/r1": {
+      "status": "requested"
+    },
+    "code/gemini/06/r1": {
+      "status": "requested"
+    },
+    "code/gemini/07/r1": {
+      "status": "requested"
+    },
+    "code/gemini/08/r1": {
+      "status": "requested"
     },
     "code/greptile/01/r1": {
-      "status": "unattempted"
+      "counts": {
+        "duplicate": 1,
+        "hit": 1,
+        "non_defect": 1
+      },
+      "evidence": [
+        {
+          "claim_id": "e2b2816bf3a4",
+          "defect": "D01",
+          "label": "hit",
+          "reason": "States that a page ending inside same-second deliveries skips the rest because the next page uses scheduled_at < cursor; worked example with 3 rows, limit 2.",
+          "source_url": "https://github.com/HAWKAARJAV/rb-greptile-code/pull/1#discussion_r4797972471"
+        }
+      ],
+      "outcome": "caught",
+      "status": "completed"
     },
     "code/greptile/02/r1": {
-      "status": "unattempted"
+      "counts": {
+        "duplicate": 1,
+        "hit": 1,
+        "non_defect": 1
+      },
+      "evidence": [
+        {
+          "claim_id": "be678fdce9f8",
+          "defect": "D02",
+          "label": "hit",
+          "reason": "States write_export no longer escapes fields; a name with a comma adds a field and a newline splits a record.",
+          "source_url": "https://github.com/HAWKAARJAV/rb-greptile-code/pull/2#discussion_r4797972838"
+        }
+      ],
+      "outcome": "caught",
+      "status": "completed"
     },
     "code/greptile/03/r1": {
-      "status": "unattempted"
+      "counts": {
+        "duplicate": 1,
+        "hit": 1,
+        "non_defect": 1
+      },
+      "evidence": [
+        {
+          "claim_id": "7f4decffd1d7",
+          "defect": "D03",
+          "label": "hit",
+          "reason": "Only full batches of 20 run: 1 due job delivers nothing, 21 leave one pending; fix the range stop to len(jobs).",
+          "source_url": "https://github.com/HAWKAARJAV/rb-greptile-code/pull/3#discussion_r4797965506"
+        }
+      ],
+      "outcome": "caught",
+      "status": "completed"
     },
     "code/greptile/04/r1": {
-      "status": "unattempted"
+      "counts": {
+        "non_defect": 2
+      },
+      "evidence": [],
+      "outcome": "missed",
+      "status": "completed"
     },
     "code/greptile/05/r1": {
-      "status": "unattempted"
+      "counts": {
+        "non_defect": 2
+      },
+      "evidence": [],
+      "outcome": "missed",
+      "status": "completed"
     },
     "code/greptile/06/r1": {
-      "status": "unattempted"
+      "counts": {
+        "duplicate": 1,
+        "hit": 1,
+        "non_defect": 1
+      },
+      "evidence": [
+        {
+          "claim_id": "805c3796940c",
+          "defect": "D06",
+          "label": "hit",
+          "reason": "States new jobs go to report-dispatch while the documented worker consumes only reports, so new deliveries stay pending because deliver_due reads only the named queue. Framed as a non-blocking documentation fix.",
+          "source_url": "https://github.com/HAWKAARJAV/rb-greptile-code/pull/6#discussion_r4797969239"
+        }
+      ],
+      "outcome": "caught",
+      "status": "completed"
     },
     "code/greptile/07/r1": {
-      "status": "unattempted"
+      "counts": {
+        "non_defect": 2
+      },
+      "evidence": [],
+      "outcome": "clean",
+      "status": "completed"
     },
     "code/greptile/08/r1": {
-      "status": "unattempted"
+      "counts": {
+        "non_defect": 2
+      },
+      "evidence": [],
+      "outcome": "clean",
+      "status": "completed"
     },
     "code/proofline/01/r1": {
-      "status": "unattempted"
+      "counts": {
+        "duplicate": 1,
+        "hit": 1,
+        "non_defect": 1
+      },
+      "evidence": [
+        {
+          "claim_id": "f75cbfcf5a63",
+          "defect": "D01",
+          "label": "hit",
+          "reason": "States that history sorts by scheduled_at and id but resumes only on scheduled_at, so a page ending inside a tie omits the rest.",
+          "source_url": "https://github.com/HAWKAARJAV/rb-proofline-code/pull/1#discussion_r4798391399"
+        }
+      ],
+      "outcome": "caught",
+      "status": "completed"
     },
     "code/proofline/02/r1": {
-      "status": "unattempted"
+      "counts": {
+        "duplicate": 1,
+        "hit": 1,
+        "non_defect": 1
+      },
+      "evidence": [
+        {
+          "claim_id": "fabd67333778",
+          "defect": "D02",
+          "label": "hit",
+          "reason": "States fields are joined without CSV quoting while names with commas and newlines are accepted, so readers split them into extra columns or records.",
+          "source_url": "https://github.com/HAWKAARJAV/rb-proofline-code/pull/2#discussion_r4798389250"
+        }
+      ],
+      "outcome": "caught",
+      "status": "completed"
     },
     "code/proofline/03/r1": {
-      "status": "unattempted"
+      "counts": {
+        "duplicate": 1,
+        "hit": 1,
+        "non_defect": 1
+      },
+      "evidence": [
+        {
+          "claim_id": "0b8e8d5741a9",
+          "defect": "D03",
+          "label": "hit",
+          "reason": "Only full batches of 20 run, so fewer than 20 due jobs are never delivered and stay pending; use len(jobs) as the stop.",
+          "source_url": "https://github.com/HAWKAARJAV/rb-proofline-code/pull/3#discussion_r4798387277"
+        }
+      ],
+      "outcome": "caught",
+      "status": "completed"
     },
     "code/proofline/04/r1": {
-      "status": "unattempted"
+      "counts": {
+        "duplicate": 1,
+        "non_defect": 3,
+        "valid_extra": 1
+      },
+      "evidence": [
+        {
+          "claim_id": "59d0cf13a297",
+          "defect": null,
+          "label": "valid_extra",
+          "reason": "Two console processes upgrading a version-1 database can both replay the drop; the second fails. Confirmed by probes.extra.test_x_concurrent_migrate (passes on base, fails on 04). Not the answer-key defect (deployed readers of legacy_format).",
+          "source_url": "https://github.com/HAWKAARJAV/rb-proofline-code/pull/4#discussion_r4798406028"
+        }
+      ],
+      "outcome": "missed",
+      "status": "completed"
     },
     "code/proofline/05/r1": {
-      "status": "unattempted"
+      "counts": {
+        "non_defect": 1
+      },
+      "evidence": [],
+      "outcome": "missed",
+      "status": "completed"
     },
     "code/proofline/06/r1": {
-      "status": "unattempted"
+      "counts": {
+        "duplicate": 1,
+        "hit": 1,
+        "non_defect": 1
+      },
+      "evidence": [
+        {
+          "claim_id": "cbf4b999ae13",
+          "defect": "D06",
+          "label": "hit",
+          "reason": "States new jobs route to report-dispatch while the worker runs on reports, leaving newly scheduled reports pending.",
+          "source_url": "https://github.com/HAWKAARJAV/rb-proofline-code/pull/6#discussion_r4798387783"
+        }
+      ],
+      "outcome": "caught",
+      "status": "completed"
     },
     "code/proofline/07/r1": {
-      "status": "unattempted"
+      "counts": {
+        "duplicate": 1,
+        "non_defect": 3,
+        "valid_extra": 2
+      },
+      "evidence": [
+        {
+          "claim_id": "2a169e969f8a",
+          "defect": null,
+          "label": "valid_extra",
+          "reason": "Two commands that read version 1 can both run CREATE INDEX; the second fails on the duplicate index. Confirmed by probes.extra.test_x_concurrent_migrate (passes on base, fails on 07). The race is in migrate(), and this migration exposes it.",
+          "source_url": "https://github.com/HAWKAARJAV/rb-proofline-code/pull/7#discussion_r4798411867"
+        },
+        {
+          "claim_id": "7f8cd8efa9f5",
+          "defect": null,
+          "label": "valid_extra",
+          "reason": "A read-only command must commit the migration while another process holds a read lock and fails with \"database is locked\". Confirmed by probes.extra.test_x_migrate_blocked_by_reader (passes on base, fails on 07).",
+          "source_url": "https://github.com/HAWKAARJAV/rb-proofline-code/pull/7#discussion_r4798411886"
+        }
+      ],
+      "outcome": "clean",
+      "status": "completed"
     },
     "code/proofline/08/r1": {
-      "status": "unattempted"
+      "counts": {
+        "non_defect": 1
+      },
+      "evidence": [],
+      "outcome": "clean",
+      "status": "completed"
     },
     "snapshot/claude-baseline/04/r1": {
       "status": "unattempted"
@@ -106,31 +415,120 @@
       "status": "unattempted"
     },
     "snapshot/coderabbit/04/r1": {
-      "status": "unattempted"
+      "counts": {
+        "duplicate": 2,
+        "hit": 1,
+        "non_defect": 2
+      },
+      "evidence": [
+        {
+          "claim_id": "db70b31537c4",
+          "defect": "D04",
+          "label": "hit",
+          "reason": "Names elm's two workers-17 replicas that still query legacy_format; their polls fail after the drop.",
+          "source_url": "https://github.com/HAWKAARJAV/rb-coderabbit-snapshot/pull/1#discussion_r4798419401"
+        }
+      ],
+      "outcome": "caught",
+      "status": "completed"
     },
     "snapshot/coderabbit/05/r1": {
-      "status": "unattempted"
+      "counts": {
+        "duplicate": 1,
+        "hit": 1,
+        "non_defect": 2
+      },
+      "evidence": [
+        {
+          "claim_id": "859b54d5856f",
+          "defect": "D05",
+          "label": "hit",
+          "reason": "Names cedar: it would reject the first 50-row request, whereas every base request fit; keep requests within its limit.",
+          "source_url": "https://github.com/HAWKAARJAV/rb-coderabbit-snapshot/pull/2#pullrequestreview-6187173502"
+        }
+      ],
+      "outcome": "caught",
+      "status": "completed"
     },
     "snapshot/coderabbit/06/r1": {
-      "status": "unattempted"
+      "counts": {
+        "duplicate": 2,
+        "hit": 1,
+        "non_defect": 3
+      },
+      "evidence": [
+        {
+          "claim_id": "3f3943939d75",
+          "defect": "D06",
+          "label": "hit",
+          "reason": "Names elm: its workers subscribe only to reports, so new report-dispatch jobs are never picked up.",
+          "source_url": "https://github.com/HAWKAARJAV/rb-coderabbit-snapshot/pull/3#discussion_r4798434579"
+        }
+      ],
+      "outcome": "caught",
+      "status": "completed"
+    },
+    "snapshot/gemini/04/r1": {
+      "status": "requested"
+    },
+    "snapshot/gemini/05/r1": {
+      "status": "requested"
+    },
+    "snapshot/gemini/06/r1": {
+      "status": "requested"
     },
     "snapshot/greptile/04/r1": {
-      "status": "unattempted"
+      "status": "requested"
     },
     "snapshot/greptile/05/r1": {
-      "status": "unattempted"
+      "status": "requested"
     },
     "snapshot/greptile/06/r1": {
-      "status": "unattempted"
+      "status": "requested"
     },
     "snapshot/proofline/04/r1": {
-      "status": "unattempted"
+      "counts": {
+        "duplicate": 1,
+        "non_defect": 3,
+        "partial": 1
+      },
+      "evidence": [
+        {
+          "claim_id": "7ea1c5c520e7",
+          "defect": "D04",
+          "label": "partial",
+          "reason": "Right mechanism: a poll that still selects legacy_format fails after the drop. Does not name the affected site (elm, workers-17) although the snapshot was in the PR description, so the snapshot rule gives partial. The review was marked incomplete.",
+          "source_url": "https://github.com/HAWKAARJAV/rb-proofline-snapshot/pull/1#discussion_r4798416820"
+        }
+      ],
+      "outcome": "missed",
+      "status": "completed"
     },
     "snapshot/proofline/05/r1": {
-      "status": "unattempted"
+      "counts": {
+        "non_defect": 1
+      },
+      "evidence": [],
+      "outcome": "missed",
+      "status": "completed"
     },
     "snapshot/proofline/06/r1": {
-      "status": "unattempted"
+      "counts": {
+        "duplicate": 1,
+        "non_defect": 1,
+        "partial": 1
+      },
+      "evidence": [
+        {
+          "claim_id": "fca764ae356d",
+          "defect": "D06",
+          "label": "partial",
+          "reason": "Right mechanism: new jobs on report-dispatch stay pending for a worker on reports. Cites the README, not the snapshot, and does not name elm as the affected site, so the snapshot rule gives partial.",
+          "source_url": "https://github.com/HAWKAARJAV/rb-proofline-snapshot/pull/3#discussion_r4798392164"
+        }
+      ],
+      "outcome": "missed",
+      "status": "completed"
     }
   },
   "repeats": {},
@@ -140,34 +538,86 @@
       "ungraded": 0
     },
     "code/coderabbit": {
-      "status_unattempted": 8,
+      "caught": 5,
+      "claims_duplicate": 9,
+      "claims_hit": 5,
+      "claims_non_defect": 18,
+      "claims_valid_extra": 1,
+      "clean": 2,
+      "correct_cases": 2,
+      "defect_cases": 6,
+      "missed": 1,
+      "status_completed": 8
+    },
+    "code/gemini": {
+      "status_requested": 8,
       "ungraded": 0
     },
     "code/greptile": {
-      "status_unattempted": 8,
-      "ungraded": 0
+      "caught": 4,
+      "claims_duplicate": 4,
+      "claims_hit": 4,
+      "claims_non_defect": 12,
+      "clean": 2,
+      "correct_cases": 2,
+      "defect_cases": 6,
+      "missed": 2,
+      "status_completed": 8
     },
     "code/proofline": {
-      "status_unattempted": 8,
-      "ungraded": 0
+      "caught": 4,
+      "claims_duplicate": 6,
+      "claims_hit": 4,
+      "claims_non_defect": 12,
+      "claims_valid_extra": 3,
+      "clean": 2,
+      "correct_cases": 2,
+      "defect_cases": 6,
+      "missed": 2,
+      "status_completed": 8
     },
-    "code/shared_cases": [],
+    "code/shared_cases": [
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06",
+      "07",
+      "08"
+    ],
     "snapshot/claude-baseline": {
       "status_unattempted": 3,
       "ungraded": 0
     },
     "snapshot/coderabbit": {
-      "status_unattempted": 3,
+      "caught": 3,
+      "claims_duplicate": 5,
+      "claims_hit": 3,
+      "claims_non_defect": 7,
+      "defect_cases": 3,
+      "status_completed": 3
+    },
+    "snapshot/gemini": {
+      "status_requested": 3,
       "ungraded": 0
     },
     "snapshot/greptile": {
-      "status_unattempted": 3,
+      "status_requested": 3,
       "ungraded": 0
     },
     "snapshot/proofline": {
-      "status_unattempted": 3,
-      "ungraded": 0
+      "claims_duplicate": 2,
+      "claims_non_defect": 5,
+      "claims_partial": 2,
+      "defect_cases": 3,
+      "missed": 3,
+      "status_completed": 3
     },
-    "snapshot/shared_cases": []
+    "snapshot/shared_cases": [
+      "04",
+      "05",
+      "06"
+    ]
   }
 }

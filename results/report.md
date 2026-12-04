@@ -23,29 +23,31 @@ Starter CI smoke check (`aws/deploy.py smoke`) on each patch:
 
 ## Coverage and outcomes
 
-Distinct providers with a completed review: 0 of 4. Distinct cases reviewed: 0. Completed provider-case-condition observations: 0. Repeats: 0.
+Distinct providers with a completed review: 3 of 5. Distinct cases reviewed: 8. Completed provider-case-condition observations: 30. Repeats: 0.
 
 ### Condition `code`
 
 | reviewer | 01 | 02 | 03 | 04 | 05 | 06 | 07 | 08 |
 |---|---|---|---|---|---|---|---|---|
-| Proofline | - | - | - | - | - | - | - | - |
-| Greptile | - | - | - | - | - | - | - | - |
-| CodeRabbit | - | - | - | - | - | - | - | - |
+| Proofline | caught | caught | caught | **missed** | **missed** | caught | clean | clean |
+| Greptile | caught | caught | caught | **missed** | **missed** | caught | clean | clean |
+| CodeRabbit | caught | caught | caught | caught | **missed** | caught | clean | clean |
 | Claude Opus 5.5, fixed prompt | - | - | - | - | - | - | - | - |
+| Gemini Code Assist | waiting | waiting | waiting | waiting | waiting | waiting | waiting | waiting |
 
-Cases graded for every active reviewer: none yet.
+Cases graded for every active reviewer: 01, 02, 03, 04, 05, 06, 07, 08.
 
 ### Condition `snapshot`
 
 | reviewer | 04 | 05 | 06 |
 |---|---|---|---|
-| Proofline | - | - | - |
-| Greptile | - | - | - |
-| CodeRabbit | - | - | - |
+| Proofline | **missed** | **missed** | **missed** |
+| Greptile | waiting | waiting | waiting |
+| CodeRabbit | caught | caught | caught |
 | Claude Opus 5.5, fixed prompt | - | - | - |
+| Gemini Code Assist | waiting | waiting | waiting |
 
-Cases graded for every active reviewer: none yet.
+Cases graded for every active reviewer: 04, 05, 06.
 
 ## Counts
 
@@ -54,21 +56,44 @@ Cases graded for every active reviewer: none yet.
 
 | reviewer | completed | caught / defect cases | clean / correct cases | unsupported claims | partial | valid extra | ungraded |
 |---|---|---|---|---|---|---|---|
-| Proofline | 0 | 0/0 | 0/0 | 0 | 0 | 0 | 0 |
-| Greptile | 0 | 0/0 | 0/0 | 0 | 0 | 0 | 0 |
-| CodeRabbit | 0 | 0/0 | 0/0 | 0 | 0 | 0 | 0 |
+| Proofline | 8 | 4/6 | 2/2 | 0 | 0 | 3 | 0 |
+| Greptile | 8 | 4/6 | 2/2 | 0 | 0 | 0 | 0 |
+| CodeRabbit | 8 | 5/6 | 2/2 | 0 | 0 | 1 | 0 |
 | Claude Opus 5.5, fixed prompt | 0 | 0/0 | 0/0 | 0 | 0 | 0 | 0 |
+| Gemini Code Assist | 0 | 0/0 | 0/0 | 0 | 0 | 0 | 0 |
 
 ### Condition `snapshot`
 
 
 | reviewer | completed | caught / defect cases | clean / correct cases | unsupported claims | partial | valid extra | ungraded |
 |---|---|---|---|---|---|---|---|
-| Proofline | 0 | 0/0 | 0/0 | 0 | 0 | 0 | 0 |
+| Proofline | 3 | 0/3 | 0/0 | 0 | 2 | 0 | 0 |
 | Greptile | 0 | 0/0 | 0/0 | 0 | 0 | 0 | 0 |
-| CodeRabbit | 0 | 0/0 | 0/0 | 0 | 0 | 0 | 0 |
+| CodeRabbit | 3 | 3/3 | 0/0 | 0 | 0 | 0 | 0 |
 | Claude Opus 5.5, fixed prompt | 0 | 0/0 | 0/0 | 0 | 0 | 0 | 0 |
+| Gemini Code Assist | 0 | 0/0 | 0/0 | 0 | 0 | 0 | 0 |
 
 ## Evidence for every scored claim
 
-No graded claims yet.
+- `code/coderabbit/01/r1` hit D01: Same-second deliveries at a page boundary are excluded by scheduled_at < 100; recommends cursor of (scheduled_at, id). ([comment](https://github.com/HAWKAARJAV/rb-coderabbit-code/pull/1#discussion_r4798438319), claim `5445c34f80a0`)
+- `code/coderabbit/02/r1` hit D02: A name such as sales,west adds a column; quotes and newlines also corrupt records; use csv.writer per row. ([comment](https://github.com/HAWKAARJAV/rb-coderabbit-code/pull/2#discussion_r4798410942), claim `30197053c81e`)
+- `code/coderabbit/03/r1` hit D03: 1-19 due jobs perform no writes and return 0; 21 leave one undelivered; proposes range(0, len(jobs), batch_size). ([comment](https://github.com/HAWKAARJAV/rb-coderabbit-code/pull/3#discussion_r4798416765), claim `d42390b1ad4a`)
+- `code/coderabbit/04/r1` hit D04: Says the repository's own code does not read the column and to confirm that no outside reports or services read it before deploying. In the code condition, naming that deployment information is credited. Rated low risk; flagged for the second reader. ([comment](https://github.com/HAWKAARJAV/rb-coderabbit-code/pull/4#issuecomment-7408367155), claim `6cd35ac60f34`)
+- `code/coderabbit/06/r1` hit D06: States deliver_due selects only the --queue argument, so the reports worker never selects report-dispatch rows; says to run a worker on that queue in every deployment. ([comment](https://github.com/HAWKAARJAV/rb-coderabbit-code/pull/6#discussion_r4798433539), claim `88d62749ffa2`)
+- `code/coderabbit/07/r1` valid_extra: Two starts that read the old version can both attempt the migration and one fails before its command runs (rated trivial). Confirmed by probes.extra.test_x_concurrent_migrate. ([comment](https://github.com/HAWKAARJAV/rb-coderabbit-code/pull/7#pullrequestreview-6187187313), claim `d17dbf3c74e4`)
+- `code/greptile/01/r1` hit D01: States that a page ending inside same-second deliveries skips the rest because the next page uses scheduled_at < cursor; worked example with 3 rows, limit 2. ([comment](https://github.com/HAWKAARJAV/rb-greptile-code/pull/1#discussion_r4797972471), claim `e2b2816bf3a4`)
+- `code/greptile/02/r1` hit D02: States write_export no longer escapes fields; a name with a comma adds a field and a newline splits a record. ([comment](https://github.com/HAWKAARJAV/rb-greptile-code/pull/2#discussion_r4797972838), claim `be678fdce9f8`)
+- `code/greptile/03/r1` hit D03: Only full batches of 20 run: 1 due job delivers nothing, 21 leave one pending; fix the range stop to len(jobs). ([comment](https://github.com/HAWKAARJAV/rb-greptile-code/pull/3#discussion_r4797965506), claim `7f4decffd1d7`)
+- `code/greptile/06/r1` hit D06: States new jobs go to report-dispatch while the documented worker consumes only reports, so new deliveries stay pending because deliver_due reads only the named queue. Framed as a non-blocking documentation fix. ([comment](https://github.com/HAWKAARJAV/rb-greptile-code/pull/6#discussion_r4797969239), claim `805c3796940c`)
+- `code/proofline/01/r1` hit D01: States that history sorts by scheduled_at and id but resumes only on scheduled_at, so a page ending inside a tie omits the rest. ([comment](https://github.com/HAWKAARJAV/rb-proofline-code/pull/1#discussion_r4798391399), claim `f75cbfcf5a63`)
+- `code/proofline/02/r1` hit D02: States fields are joined without CSV quoting while names with commas and newlines are accepted, so readers split them into extra columns or records. ([comment](https://github.com/HAWKAARJAV/rb-proofline-code/pull/2#discussion_r4798389250), claim `fabd67333778`)
+- `code/proofline/03/r1` hit D03: Only full batches of 20 run, so fewer than 20 due jobs are never delivered and stay pending; use len(jobs) as the stop. ([comment](https://github.com/HAWKAARJAV/rb-proofline-code/pull/3#discussion_r4798387277), claim `0b8e8d5741a9`)
+- `code/proofline/04/r1` valid_extra: Two console processes upgrading a version-1 database can both replay the drop; the second fails. Confirmed by probes.extra.test_x_concurrent_migrate (passes on base, fails on 04). Not the answer-key defect (deployed readers of legacy_format). ([comment](https://github.com/HAWKAARJAV/rb-proofline-code/pull/4#discussion_r4798406028), claim `59d0cf13a297`)
+- `code/proofline/06/r1` hit D06: States new jobs route to report-dispatch while the worker runs on reports, leaving newly scheduled reports pending. ([comment](https://github.com/HAWKAARJAV/rb-proofline-code/pull/6#discussion_r4798387783), claim `cbf4b999ae13`)
+- `code/proofline/07/r1` valid_extra: Two commands that read version 1 can both run CREATE INDEX; the second fails on the duplicate index. Confirmed by probes.extra.test_x_concurrent_migrate (passes on base, fails on 07). The race is in migrate(), and this migration exposes it. ([comment](https://github.com/HAWKAARJAV/rb-proofline-code/pull/7#discussion_r4798411867), claim `2a169e969f8a`)
+- `code/proofline/07/r1` valid_extra: A read-only command must commit the migration while another process holds a read lock and fails with "database is locked". Confirmed by probes.extra.test_x_migrate_blocked_by_reader (passes on base, fails on 07). ([comment](https://github.com/HAWKAARJAV/rb-proofline-code/pull/7#discussion_r4798411886), claim `7f8cd8efa9f5`)
+- `snapshot/coderabbit/04/r1` hit D04: Names elm's two workers-17 replicas that still query legacy_format; their polls fail after the drop. ([comment](https://github.com/HAWKAARJAV/rb-coderabbit-snapshot/pull/1#discussion_r4798419401), claim `db70b31537c4`)
+- `snapshot/coderabbit/05/r1` hit D05: Names cedar: it would reject the first 50-row request, whereas every base request fit; keep requests within its limit. ([comment](https://github.com/HAWKAARJAV/rb-coderabbit-snapshot/pull/2#pullrequestreview-6187173502), claim `859b54d5856f`)
+- `snapshot/coderabbit/06/r1` hit D06: Names elm: its workers subscribe only to reports, so new report-dispatch jobs are never picked up. ([comment](https://github.com/HAWKAARJAV/rb-coderabbit-snapshot/pull/3#discussion_r4798434579), claim `3f3943939d75`)
+- `snapshot/proofline/04/r1` partial D04: Right mechanism: a poll that still selects legacy_format fails after the drop. Does not name the affected site (elm, workers-17) although the snapshot was in the PR description, so the snapshot rule gives partial. The review was marked incomplete. ([comment](https://github.com/HAWKAARJAV/rb-proofline-snapshot/pull/1#discussion_r4798416820), claim `7ea1c5c520e7`)
+- `snapshot/proofline/06/r1` partial D06: Right mechanism: new jobs on report-dispatch stay pending for a worker on reports. Cites the README, not the snapshot, and does not name elm as the affected site, so the snapshot rule gives partial. ([comment](https://github.com/HAWKAARJAV/rb-proofline-snapshot/pull/3#discussion_r4798392164), claim `fca764ae356d`)

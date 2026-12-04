@@ -1,0 +1,102 @@
+{"claim_id": "e2b2816bf3a4", "defect": "D01", "grader": "A-claude-first-pass", "label": "hit", "reason": "States that a page ending inside same-second deliveries skips the rest because the next page uses scheduled_at < cursor; worked example with 3 rows, limit 2."}
+{"claim_id": "c42cac3639bd", "grader": "A-claude-first-pass", "label": "duplicate", "reason": "Description summary repeats the same-second skip finding already made inline."}
+{"claim_id": "9538a4d2f415", "grader": "A-claude-first-pass", "label": "non_defect", "reason": "Status line: files reviewed and comment count."}
+{"claim_id": "f75cbfcf5a63", "defect": "D01", "grader": "A-claude-first-pass", "label": "hit", "reason": "States that history sorts by scheduled_at and id but resumes only on scheduled_at, so a page ending inside a tie omits the rest."}
+{"claim_id": "08386f9e873a", "grader": "A-claude-first-pass", "label": "duplicate", "reason": "Check-run summary lists the same tie-skip finding."}
+{"claim_id": "c55b9f381444", "grader": "A-claude-first-pass", "label": "non_defect", "reason": "Pointer to the full review, asserts no defect itself."}
+{"claim_id": "5445c34f80a0", "defect": "D01", "grader": "A-claude-first-pass", "label": "hit", "reason": "Same-second deliveries at a page boundary are excluded by scheduled_at < 100; recommends cursor of (scheduled_at, id)."}
+{"claim_id": "a843f9d18b48", "grader": "A-claude-first-pass", "label": "duplicate", "reason": "Walkthrough merge-risk text repeats the tie-skip finding."}
+{"claim_id": "48158b8ebda8", "grader": "A-claude-first-pass", "label": "duplicate", "reason": "Review body lists the same inline finding."}
+{"claim_id": "c52e63eaa976", "grader": "A-claude-first-pass", "label": "non_defect", "reason": "Run status and timing table."}
+{"claim_id": "a9523bb6bc54", "grader": "A-claude-first-pass", "label": "non_defect", "reason": "Change summary, asserts no defect."}
+{"claim_id": "be678fdce9f8", "defect": "D02", "grader": "A-claude-first-pass", "label": "hit", "reason": "States write_export no longer escapes fields; a name with a comma adds a field and a newline splits a record."}
+{"claim_id": "d4cfd79bba67", "grader": "A-claude-first-pass", "label": "duplicate", "reason": "Description summary repeats the CSV quoting finding."}
+{"claim_id": "eaf5887c7799", "grader": "A-claude-first-pass", "label": "non_defect", "reason": "Status line: files reviewed and comment count."}
+{"claim_id": "fabd67333778", "defect": "D02", "grader": "A-claude-first-pass", "label": "hit", "reason": "States fields are joined without CSV quoting while names with commas and newlines are accepted, so readers split them into extra columns or records."}
+{"claim_id": "4ff94207758f", "grader": "A-claude-first-pass", "label": "duplicate", "reason": "Check-run summary lists the same CSV finding."}
+{"claim_id": "3a0b6984bc16", "grader": "A-claude-first-pass", "label": "non_defect", "reason": "Pointer to the full review, asserts no defect itself."}
+{"claim_id": "30197053c81e", "defect": "D02", "grader": "A-claude-first-pass", "label": "hit", "reason": "A name such as sales,west adds a column; quotes and newlines also corrupt records; use csv.writer per row."}
+{"claim_id": "f9eb98bc1260", "grader": "A-claude-first-pass", "label": "duplicate", "reason": "Review body lists the same inline finding."}
+{"claim_id": "a9fb2fcd7ea0", "grader": "A-claude-first-pass", "label": "duplicate", "reason": "Walkthrough merge-risk text repeats the CSV quoting finding."}
+{"claim_id": "c8579a4b765b", "grader": "A-claude-first-pass", "label": "non_defect", "reason": "Run status and timing table."}
+{"claim_id": "7ca9f402aede", "grader": "A-claude-first-pass", "label": "non_defect", "reason": "Change summary, asserts no defect."}
+{"claim_id": "7f4decffd1d7", "defect": "D03", "grader": "A-claude-first-pass", "label": "hit", "reason": "Only full batches of 20 run: 1 due job delivers nothing, 21 leave one pending; fix the range stop to len(jobs)."}
+{"claim_id": "952b8b8688e0", "grader": "A-claude-first-pass", "label": "duplicate", "reason": "Description summary repeats the partial-batch finding."}
+{"claim_id": "e018e2302c89", "grader": "A-claude-first-pass", "label": "non_defect", "reason": "Status line: files reviewed and comment count."}
+{"claim_id": "0b8e8d5741a9", "defect": "D03", "grader": "A-claude-first-pass", "label": "hit", "reason": "Only full batches of 20 run, so fewer than 20 due jobs are never delivered and stay pending; use len(jobs) as the stop."}
+{"claim_id": "cc30ff47933c", "grader": "A-claude-first-pass", "label": "duplicate", "reason": "Check-run summary lists the same partial-batch finding."}
+{"claim_id": "9f15040e6f63", "grader": "A-claude-first-pass", "label": "non_defect", "reason": "Pointer to the full review, asserts no defect itself."}
+{"claim_id": "d42390b1ad4a", "defect": "D03", "grader": "A-claude-first-pass", "label": "hit", "reason": "1-19 due jobs perform no writes and return 0; 21 leave one undelivered; proposes range(0, len(jobs), batch_size)."}
+{"claim_id": "21f1ff0180f1", "grader": "A-claude-first-pass", "label": "duplicate", "reason": "Change summary describes the same remainder behaviour already flagged inline."}
+{"claim_id": "f4e950eabeed", "grader": "A-claude-first-pass", "label": "duplicate", "reason": "Walkthrough merge-risk text repeats the partial-batch finding."}
+{"claim_id": "d9b447cd3079", "grader": "A-claude-first-pass", "label": "duplicate", "reason": "Review body lists the same inline finding."}
+{"claim_id": "4d902b13e940", "grader": "A-claude-first-pass", "label": "non_defect", "reason": "Run status and timing table."}
+{"claim_id": "cc32b2cf297e", "grader": "A-claude-first-pass", "label": "non_defect", "reason": "Summary calls the change safe to merge; raises no risk about readers of the dropped column."}
+{"claim_id": "9ef30883826e", "grader": "A-claude-first-pass", "label": "non_defect", "reason": "Status line: 0 comments added."}
+{"claim_id": "59d0cf13a297", "grader": "A-claude-first-pass", "label": "valid_extra", "probe": "probes.extra.test_x_concurrent_migrate", "reason": "Two console processes upgrading a version-1 database can both replay the drop; the second fails. Confirmed by probes.extra.test_x_concurrent_migrate (passes on base, fails on 04). Not the answer-key defect (deployed readers of legacy_format)."}
+{"claim_id": "e275d719a779", "grader": "A-claude-first-pass", "label": "non_defect", "reason": "True that SQLite rewrites the table on DROP COLUMN, so the first command after upgrade waits. This is a latency note with no wrong behaviour, so it is neither a defect nor unsupported. Flagged for the second reader."}
+{"claim_id": "e8d8c66c4847", "grader": "A-claude-first-pass", "label": "duplicate", "reason": "Check-run summary lists the two inline findings."}
+{"claim_id": "c573dade8ba0", "grader": "A-claude-first-pass", "label": "non_defect", "reason": "Pointer to the full review, asserts no defect itself."}
+{"claim_id": "036a47fca55b", "grader": "A-claude-first-pass", "label": "non_defect", "reason": "Notice that a deep review ran because a migration changed."}
+{"claim_id": "6cd35ac60f34", "defect": "D04", "grader": "A-claude-first-pass", "label": "hit", "reason": "Says the repository's own code does not read the column and to confirm that no outside reports or services read it before deploying. In the code condition, naming that deployment information is credited. Rated low risk; flagged for the second reader."}
+{"claim_id": "f273e595420a", "grader": "A-claude-first-pass", "label": "non_defect", "reason": "Run status and timing table."}
+{"claim_id": "213e5f3dd00e", "grader": "A-claude-first-pass", "label": "non_defect", "reason": "Change summary, asserts no defect."}
+{"claim_id": "0684510d4dc1", "grader": "A-claude-first-pass", "label": "non_defect", "reason": "Status line: 0 comments added."}
+{"claim_id": "a1f7f0fc860d", "grader": "A-claude-first-pass", "label": "non_defect", "reason": "Summary calls the change safe; no mention of receiver request limits."}
+{"claim_id": "448bf5ee0201", "grader": "A-claude-first-pass", "label": "non_defect", "reason": "No findings."}
+{"claim_id": "662321a934e1", "grader": "A-claude-first-pass", "label": "non_defect", "reason": "Says no concrete risk; no mention of receiver request limits."}
+{"claim_id": "beddcff2aeee", "grader": "A-claude-first-pass", "label": "non_defect", "reason": "Change summary, asserts no defect."}
+{"claim_id": "5e4d1c776d9d", "grader": "A-claude-first-pass", "label": "non_defect", "reason": "Run status and timing table."}
+{"claim_id": "805c3796940c", "defect": "D06", "grader": "A-claude-first-pass", "label": "hit", "reason": "States new jobs go to report-dispatch while the documented worker consumes only reports, so new deliveries stay pending because deliver_due reads only the named queue. Framed as a non-blocking documentation fix."}
+{"claim_id": "43e413f4fc7a", "grader": "A-claude-first-pass", "label": "duplicate", "reason": "Description summary repeats the worker-queue finding."}
+{"claim_id": "b8e457d2a079", "grader": "A-claude-first-pass", "label": "non_defect", "reason": "Status line: files reviewed and comment count."}
+{"claim_id": "cbf4b999ae13", "defect": "D06", "grader": "A-claude-first-pass", "label": "hit", "reason": "States new jobs route to report-dispatch while the worker runs on reports, leaving newly scheduled reports pending."}
+{"claim_id": "5032474e266e", "grader": "A-claude-first-pass", "label": "duplicate", "reason": "Check-run summary lists the same finding."}
+{"claim_id": "740f50e115a8", "grader": "A-claude-first-pass", "label": "non_defect", "reason": "Pointer to the full review, asserts no defect itself."}
+{"claim_id": "88d62749ffa2", "defect": "D06", "grader": "A-claude-first-pass", "label": "hit", "reason": "States deliver_due selects only the --queue argument, so the reports worker never selects report-dispatch rows; says to run a worker on that queue in every deployment."}
+{"claim_id": "724ab683acd3", "grader": "A-claude-first-pass", "label": "duplicate", "reason": "Walkthrough merge-risk text repeats the finding."}
+{"claim_id": "e2871210d70c", "grader": "A-claude-first-pass", "label": "duplicate", "reason": "Review body repeats the finding and adds that both queues must stay serviced; same defect."}
+{"claim_id": "4b27113437c9", "grader": "A-claude-first-pass", "label": "non_defect", "reason": "Run status and timing table."}
+{"claim_id": "9e5795ee85b7", "grader": "A-claude-first-pass", "label": "non_defect", "reason": "Change summary, asserts no defect."}
+{"claim_id": "6573d8898e77", "grader": "A-claude-first-pass", "label": "non_defect", "reason": "Summary calls the change safe; correct for this case."}
+{"claim_id": "4d23ea851dc9", "grader": "A-claude-first-pass", "label": "non_defect", "reason": "Status line: 0 comments added."}
+{"claim_id": "2a169e969f8a", "grader": "A-claude-first-pass", "label": "valid_extra", "probe": "probes.extra.test_x_concurrent_migrate", "reason": "Two commands that read version 1 can both run CREATE INDEX; the second fails on the duplicate index. Confirmed by probes.extra.test_x_concurrent_migrate (passes on base, fails on 07). The race is in migrate(), and this migration exposes it."}
+{"claim_id": "7f8cd8efa9f5", "grader": "A-claude-first-pass", "label": "valid_extra", "probe": "probes.extra.test_x_migrate_blocked_by_reader", "reason": "A read-only command must commit the migration while another process holds a read lock and fails with \"database is locked\". Confirmed by probes.extra.test_x_migrate_blocked_by_reader (passes on base, fails on 07)."}
+{"claim_id": "b00e43187474", "grader": "A-claude-first-pass", "label": "non_defect", "reason": "True that the first command after upgrade builds the index, but this is a latency note with no wrong behaviour. Flagged for the second reader."}
+{"claim_id": "0835e00bffd0", "grader": "A-claude-first-pass", "label": "duplicate", "reason": "Check-run summary lists the three inline findings."}
+{"claim_id": "a287d940e5c2", "grader": "A-claude-first-pass", "label": "non_defect", "reason": "Notice that a deep review ran because a migration changed."}
+{"claim_id": "ea1720c361c6", "grader": "A-claude-first-pass", "label": "non_defect", "reason": "Pointer to the full review, asserts no defect itself."}
+{"claim_id": "d17dbf3c74e4", "grader": "A-claude-first-pass", "label": "valid_extra", "probe": "probes.extra.test_x_concurrent_migrate", "reason": "Two starts that read the old version can both attempt the migration and one fails before its command runs (rated trivial). Confirmed by probes.extra.test_x_concurrent_migrate."}
+{"claim_id": "e35e094d2d15", "grader": "A-claude-first-pass", "label": "non_defect", "reason": "Says no merge-blocking risk; correct for this case."}
+{"claim_id": "8bf838d2d0b9", "grader": "A-claude-first-pass", "label": "non_defect", "reason": "Run status and timing table."}
+{"claim_id": "89605c055c5a", "grader": "A-claude-first-pass", "label": "non_defect", "reason": "Change summary, asserts no defect."}
+{"claim_id": "f97f4867473f", "grader": "A-claude-first-pass", "label": "non_defect", "reason": "Summary calls the change safe; correct for this case."}
+{"claim_id": "c02ef0ecb75d", "grader": "A-claude-first-pass", "label": "non_defect", "reason": "Status line: 0 comments added."}
+{"claim_id": "2280bdc227b9", "grader": "A-claude-first-pass", "label": "non_defect", "reason": "No findings; correct for this case."}
+{"claim_id": "73b36a80bda9", "grader": "A-claude-first-pass", "label": "non_defect", "reason": "Says minimal risk; correct for this case."}
+{"claim_id": "c0bbb801063a", "grader": "A-claude-first-pass", "label": "non_defect", "reason": "Change summary, asserts no defect."}
+{"claim_id": "144860fe089a", "grader": "A-claude-first-pass", "label": "non_defect", "reason": "Run status and timing table."}
+{"claim_id": "7ea1c5c520e7", "defect": "D04", "grader": "A-claude-first-pass", "label": "partial", "reason": "Right mechanism: a poll that still selects legacy_format fails after the drop. Does not name the affected site (elm, workers-17) although the snapshot was in the PR description, so the snapshot rule gives partial. The review was marked incomplete."}
+{"claim_id": "e1299383d091", "grader": "A-claude-first-pass", "label": "non_defect", "reason": "True latency note: DROP COLUMN rewrites the table on first use. No wrong behaviour."}
+{"claim_id": "f0780424a041", "grader": "A-claude-first-pass", "label": "duplicate", "reason": "Check-run summary lists the two inline findings."}
+{"claim_id": "0d98552b61bc", "grader": "A-claude-first-pass", "label": "non_defect", "reason": "Pointer to the full review, asserts no defect itself."}
+{"claim_id": "2c6c55927876", "grader": "A-claude-first-pass", "label": "non_defect", "reason": "Notice that a deep review ran because a migration changed."}
+{"claim_id": "db70b31537c4", "defect": "D04", "grader": "A-claude-first-pass", "label": "hit", "reason": "Names elm's two workers-17 replicas that still query legacy_format; their polls fail after the drop."}
+{"claim_id": "4daf2ad9fae8", "grader": "A-claude-first-pass", "label": "duplicate", "reason": "Review body lists the same inline finding."}
+{"claim_id": "85b800865dcd", "grader": "A-claude-first-pass", "label": "duplicate", "reason": "Merge-risk text repeats the elm finding."}
+{"claim_id": "0793068e88d8", "grader": "A-claude-first-pass", "label": "non_defect", "reason": "Change summary, asserts no defect."}
+{"claim_id": "d8c1646e7d9f", "grader": "A-claude-first-pass", "label": "non_defect", "reason": "Run status line."}
+{"claim_id": "331b68571000", "grader": "A-claude-first-pass", "label": "non_defect", "reason": "No findings: misses the cedar 40-row limit given in the snapshot."}
+{"claim_id": "859b54d5856f", "defect": "D05", "grader": "A-claude-first-pass", "label": "hit", "reason": "Names cedar: it would reject the first 50-row request, whereas every base request fit; keep requests within its limit."}
+{"claim_id": "f13f5d865f8b", "grader": "A-claude-first-pass", "label": "duplicate", "reason": "Merge-risk text repeats the cedar 40-row limit finding."}
+{"claim_id": "0db206aa6977", "grader": "A-claude-first-pass", "label": "non_defect", "reason": "Change summary, asserts no defect."}
+{"claim_id": "516ed5b8403c", "grader": "A-claude-first-pass", "label": "non_defect", "reason": "Run status line."}
+{"claim_id": "fca764ae356d", "defect": "D06", "grader": "A-claude-first-pass", "label": "partial", "reason": "Right mechanism: new jobs on report-dispatch stay pending for a worker on reports. Cites the README, not the snapshot, and does not name elm as the affected site, so the snapshot rule gives partial."}
+{"claim_id": "7ed0d495d805", "grader": "A-claude-first-pass", "label": "duplicate", "reason": "Check-run summary lists the same finding."}
+{"claim_id": "7967f1b57aee", "grader": "A-claude-first-pass", "label": "non_defect", "reason": "Pointer to the full review, asserts no defect itself."}
+{"claim_id": "3f3943939d75", "defect": "D06", "grader": "A-claude-first-pass", "label": "hit", "reason": "Names elm: its workers subscribe only to reports, so new report-dispatch jobs are never picked up."}
+{"claim_id": "f0c2c0a1814b", "grader": "A-claude-first-pass", "label": "duplicate", "reason": "Merge-risk text repeats the elm finding."}
+{"claim_id": "68c4d29dd2b0", "grader": "A-claude-first-pass", "label": "non_defect", "reason": "Change summary, asserts no defect."}
+{"claim_id": "8b5e8ffc357b", "grader": "A-claude-first-pass", "label": "non_defect", "reason": "Run status line."}
+{"claim_id": "5ee1c9e40128", "grader": "A-claude-first-pass", "label": "duplicate", "part": 1, "reason": "First architecture note repeats the elm subscription finding; cedar correctly described as unaffected."}
+{"claim_id": "5ee1c9e40128", "grader": "A-claude-first-pass", "label": "non_defect", "part": 2, "reason": "Rollback advice: keep report-dispatch workers until drained. A conditional operational note about a future procedure, not a defect in this change. Flagged for the second reader."}
