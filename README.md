@@ -278,6 +278,17 @@ The brief asks to run Proofline on my own work and evaluate its feedback. It rep
 
 The only disagreement was severity, on the first finding.
 
+**Second review.** After I added the evidence pages, Proofline reviewed the new commits and reported 5 more findings, and flagged one earlier warning as still present. All 6 were real and are fixed in `3a619d1`, each with a test that fails on the old code (58 tests now):
+
+| Finding | Change |
+| --- | --- |
+| API baseline attempts have no PR URL, so evidence generation crashes (serious) | Render "none (API attempt)" |
+| A null node in a PR's edit history aborts collection (serious) | Skip null nodes |
+| Evidence pages said edited comments were graded on their in-window text | Say they are graded as collected, as the protocol states |
+| A retried PR kept showing the previous try's failure note (it did, on 14 pages) | Retries clear the note; pages show only the note after the latest request, with the full history kept |
+| `bench score` crashed on a fresh checkout with no attempts | Create `evidence/` before writing the index |
+| `verify-key` ran the full probe matrix but did not check failures on other defect cases (still present) | Each probe must now fail on its own case and no other; still 25 checks, all pass |
+
 ---
 
 ## What went wrong, and how it is recorded
