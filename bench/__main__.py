@@ -4,7 +4,7 @@ import argparse
 import json
 import sys
 
-from bench import collect, config, grading, prepare, report, review, score, verify_key
+from bench import collect, config, evidence, grading, prepare, report, review, score, verify_key
 from bench.github import Runner
 from bench.ledger import STATUSES, Ledger
 
@@ -103,7 +103,8 @@ def cmd_score(args):
     config.RESULTS.mkdir(exist_ok=True)
     (config.RESULTS / "scores.json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
     (config.RESULTS / "report.md").write_text(report.render(check, result, providers, ledger.attempts()))
-    print("wrote results/scores.json and results/report.md")
+    pages = evidence.write(ledger.attempts(), claims, labels, result["cells"])
+    print(f"wrote results/scores.json, results/report.md and {pages} evidence page(s)")
     return 0
 
 

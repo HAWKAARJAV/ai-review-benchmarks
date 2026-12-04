@@ -22,5 +22,6 @@ jobs:
       - name: Prove the answer key and rebuild the report from committed data
         run: |
           python3 -m bench all
-          git diff --exit-code -- results/report.md || {
-            echo "results/report.md is stale: run python3 -m bench all and commit it"; exit 1; }
+          git add -N evidence
+          git diff --exit-code -- results/report.md evidence || {
+            echo "results/report.md or evidence/ is stale: run python3 -m bench all and commit it"; exit 1; }
