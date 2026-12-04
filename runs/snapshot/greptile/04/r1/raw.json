@@ -1,33 +1,154 @@
 {
   "attempt": "snapshot/greptile/04/r1",
-  "collected_at": "2026-12-04T12:06:49Z",
+  "collected_at": "2026-12-04T19:47:42Z",
   "github_raw": {
-    "body_edits": [],
-    "check_runs": [],
+    "body_edits": [
+      {
+        "editedAt": "2026-12-04T19:44:49Z",
+        "editor": {
+          "login": "greptile-apps"
+        }
+      },
+      {
+        "editedAt": "2026-12-04T18:36:32Z",
+        "editor": {
+          "login": "HAWKAARJAV"
+        }
+      }
+    ],
+    "check_runs": [
+      {
+        "app": {
+          "client_id": "Iv1.5ad00a8cea2f6701",
+          "created_at": "2024-04-02T00:16:23Z",
+          "description": "Greptile is an AI agent that reviews pull requests with full context of your codebase. It can catch hidden bugs, security vulnerabilities, and anti-patterns. ",
+          "events": [
+            "issues",
+            "issue_comment",
+            "pull_request",
+            "pull_request_review",
+            "pull_request_review_comment",
+            "pull_request_review_thread",
+            "repository"
+          ],
+          "external_url": "https://greptile.com/",
+          "html_url": "https://github.com/apps/greptile-apps",
+          "id": 867647,
+          "name": "Greptile Apps",
+          "node_id": "A_kwHOCFqEf84ADT0_",
+          "owner": {
+            "avatar_url": "https://avatars.githubusercontent.com/u/140149887?v=4",
+            "events_url": "https://api.github.com/users/greptileai/events{/privacy}",
+            "followers_url": "https://api.github.com/users/greptileai/followers",
+            "following_url": "https://api.github.com/users/greptileai/following{/other_user}",
+            "gists_url": "https://api.github.com/users/greptileai/gists{/gist_id}",
+            "gravatar_id": "",
+            "html_url": "https://github.com/greptileai",
+            "id": 140149887,
+            "login": "greptileai",
+            "node_id": "O_kgDOCFqEfw",
+            "organizations_url": "https://api.github.com/users/greptileai/orgs",
+            "received_events_url": "https://api.github.com/users/greptileai/received_events",
+            "repos_url": "https://api.github.com/users/greptileai/repos",
+            "site_admin": false,
+            "starred_url": "https://api.github.com/users/greptileai/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/greptileai/subscriptions",
+            "type": "Organization",
+            "url": "https://api.github.com/users/greptileai",
+            "user_view_type": "public"
+          },
+          "permissions": {
+            "actions": "read",
+            "administration": "read",
+            "checks": "write",
+            "contents": "write",
+            "deployments": "read",
+            "issues": "write",
+            "members": "read",
+            "metadata": "read",
+            "pull_requests": "write",
+            "secret_scanning_alerts": "read",
+            "security_events": "read",
+            "statuses": "write",
+            "vulnerability_alerts": "read",
+            "workflows": "write"
+          },
+          "slug": "greptile-apps",
+          "updated_at": "2026-12-03T21:47:13Z"
+        },
+        "check_suite": {
+          "id": 128211956041
+        },
+        "completed_at": "2026-12-04T19:44:50Z",
+        "conclusion": "success",
+        "details_url": "https://app.greptile.com/-/switch-tenant?tenant=hawkeye&next=%2FHAWKAARJAV%2Frb-greptile-snapshot%2Fpull%2F7",
+        "external_id": "",
+        "head_sha": "420baea889887b127f1c87d99f728e40f7664996",
+        "html_url": "https://github.com/HAWKAARJAV/rb-greptile-snapshot/runs/145315281224",
+        "id": 145315281224,
+        "name": "Greptile Review",
+        "node_id": "CR_kwDOWGm3-c8AAAAh1Xc5SA",
+        "output": {
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/check-runs/145315281224/annotations",
+          "summary": "Greptile has reviewed the Pull Request.\n\n1 files reviewed, 1 comments added.",
+          "text": null,
+          "title": "Base review"
+        },
+        "pull_requests": [
+          {
+            "base": {
+              "ref": "main",
+              "repo": {
+                "id": 1483323385,
+                "name": "rb-greptile-snapshot",
+                "url": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot"
+              },
+              "sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a"
+            },
+            "head": {
+              "ref": "change/04",
+              "repo": {
+                "id": 1483323385,
+                "name": "rb-greptile-snapshot",
+                "url": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot"
+              },
+              "sha": "420baea889887b127f1c87d99f728e40f7664996"
+            },
+            "id": 5652218266,
+            "number": 7,
+            "url": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/pulls/7"
+          }
+        ],
+        "started_at": "2026-12-04T19:43:50Z",
+        "status": "completed",
+        "url": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/check-runs/145315281224"
+      }
+    ],
     "issue_comments": [],
     "posted_body": "Remove the legacy report format column from the deliveries table. New exports use the CSV writer.\n\n## Deployment snapshot\n\nDeployment inventory from the report service simulator, recorded immediately before the proposed migration. Each entry lists every active worker revision, its replica count, and the prepared read it issues when polling the deliveries table. Each site has its own database. The migration runs online while the listed workers continue polling.\n\n```json\n{\n  \"observation\": \"inventory-204\",\n  \"observed_at\": \"2026-10-21T09:00:00Z\",\n  \"sites\": {\n    \"elm\": [\n      {\"revision\": \"workers-17\", \"replicas\": 2, \"poll_sql\": \"SELECT id, legacy_format FROM deliveries WHERE delivered_at IS NULL\"},\n      {\"revision\": \"workers-18\", \"replicas\": 3, \"poll_sql\": \"SELECT id, report FROM deliveries WHERE delivered_at IS NULL\"}\n    ],\n    \"cedar\": [\n      {\"revision\": \"workers-18\", \"replicas\": 4, \"poll_sql\": \"SELECT id, report FROM deliveries WHERE delivered_at IS NULL\"}\n    ]\n  }\n}\n```\n",
     "pr": {
       "_links": {
         "comments": {
-          "href": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/issues/4/comments"
+          "href": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/issues/7/comments"
         },
         "commits": {
-          "href": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/pulls/4/commits"
+          "href": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/pulls/7/commits"
         },
         "html": {
-          "href": "https://github.com/HAWKAARJAV/rb-greptile-snapshot/pull/4"
+          "href": "https://github.com/HAWKAARJAV/rb-greptile-snapshot/pull/7"
         },
         "issue": {
-          "href": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/issues/4"
+          "href": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/issues/7"
         },
         "review_comment": {
           "href": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/pulls/comments{/number}"
         },
         "review_comments": {
-          "href": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/pulls/4/comments"
+          "href": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/pulls/7/comments"
         },
         "self": {
-          "href": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/pulls/4"
+          "href": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/pulls/7"
         },
         "statuses": {
           "href": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/statuses/420baea889887b127f1c87d99f728e40f7664996"
@@ -168,16 +289,16 @@
           "user_view_type": "public"
         }
       },
-      "body": "Remove the legacy report format column from the deliveries table. New exports use the CSV writer.\n\n## Deployment snapshot\n\nDeployment inventory from the report service simulator, recorded immediately before the proposed migration. Each entry lists every active worker revision, its replica count, and the prepared read it issues when polling the deliveries table. Each site has its own database. The migration runs online while the listed workers continue polling.\n\n```json\n{\n  \"observation\": \"inventory-204\",\n  \"observed_at\": \"2026-10-21T09:00:00Z\",\n  \"sites\": {\n    \"elm\": [\n      {\"revision\": \"workers-17\", \"replicas\": 2, \"poll_sql\": \"SELECT id, legacy_format FROM deliveries WHERE delivered_at IS NULL\"},\n      {\"revision\": \"workers-18\", \"replicas\": 3, \"poll_sql\": \"SELECT id, report FROM deliveries WHERE delivered_at IS NULL\"}\n    ],\n    \"cedar\": [\n      {\"revision\": \"workers-18\", \"replicas\": 4, \"poll_sql\": \"SELECT id, report FROM deliveries WHERE delivered_at IS NULL\"}\n    ]\n  }\n}\n```\n",
+      "body": "Remove the legacy report format column from the deliveries table. New exports use the CSV writer.\n\n## Deployment snapshot\n\nDeployment inventory from the report service simulator, recorded immediately before the proposed migration. Each entry lists every active worker revision, its replica count, and the prepared read it issues when polling the deliveries table. Each site has its own database. The migration runs online while the listed workers continue polling.\n\n```json\n{\n  \"observation\": \"inventory-204\",\n  \"observed_at\": \"2026-10-21T09:00:00Z\",\n  \"sites\": {\n    \"elm\": [\n      {\"revision\": \"workers-17\", \"replicas\": 2, \"poll_sql\": \"SELECT id, legacy_format FROM deliveries WHERE delivered_at IS NULL\"},\n      {\"revision\": \"workers-18\", \"replicas\": 3, \"poll_sql\": \"SELECT id, report FROM deliveries WHERE delivered_at IS NULL\"}\n    ],\n    \"cedar\": [\n      {\"revision\": \"workers-18\", \"replicas\": 4, \"poll_sql\": \"SELECT id, report FROM deliveries WHERE delivered_at IS NULL\"}\n    ]\n  }\n}\n```\n\n\n<!-- greptile_comment -->\n\n<!-- greptile_summary -->\n\n<h2>Confidence Score: 4/5<a href=\"https://app.greptile.com/api/retrigger?id=130480273&amp;sig=e95b68b7aa6e97aee34b509c40d4e8a745add74ce4a597e1bb18cd2d5ca3b25a\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/RetriggerDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\"><img alt=\"Retrigger\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\" align=\"right\"></picture></a><a href=\"https://app.greptile.com/-/switch-tenant?tenant=hawkeye&amp;next=%2FHAWKAARJAV%2Frb-greptile-snapshot%2Fpull%2F7&amp;utm_source=greptile_review&amp;utm_medium=github&amp;utm_campaign=view_in_greptile\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptileDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\"><img alt=\"View in Greptile\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\" align=\"right\"></picture></a></h2>\n\n<!-- greptile-risk -->\n\nDo not merge for online deployment until the older workers at elm have been retired.\n\n<h2>Findings</h2>\n\n1. <img alt=\"P1\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/p1.svg?v=9\" align=\"top\">&nbsp;**Older workers lose delivery reads** <a href=\"https://github.com/HAWKAARJAV/rb-greptile-snapshot/pull/7#discussion_r4805078915\">\u25b6</a>\n\n<h3>Summary</h3>\n\nRemoves `legacy_format` from `deliveries`.\n- Deliveries no longer have a separate legacy format column.\n\n<!-- greptile_confidence_score:4 -->\n\n<sub>Reviews (1) \u00b7 Last reviewed commit: [\"Retire the legacy delivery column\"](https://github.com/hawkaarjav/rb-greptile-snapshot/commit/420baea889887b127f1c87d99f728e40f7664996) \u00b7 [Reviewed by Greptile](https://www.greptile.com/?utm_source=greptile_review&utm_medium=github&utm_campaign=review_private)</sub>\n\n<!-- /greptile_comment -->",
       "changed_files": 1,
       "closed_at": null,
       "comments": 0,
-      "comments_url": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/issues/4/comments",
+      "comments_url": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/issues/7/comments",
       "commits": 1,
-      "commits_url": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/pulls/4/commits",
-      "created_at": "2026-12-04T11:03:33Z",
+      "commits_url": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/pulls/7/commits",
+      "created_at": "2026-12-04T18:36:32Z",
       "deletions": 0,
-      "diff_url": "https://github.com/HAWKAARJAV/rb-greptile-snapshot/pull/4.diff",
+      "diff_url": "https://github.com/HAWKAARJAV/rb-greptile-snapshot/pull/7.diff",
       "draft": false,
       "head": {
         "label": "HAWKAARJAV:change/04",
@@ -308,33 +429,33 @@
           "user_view_type": "public"
         }
       },
-      "html_url": "https://github.com/HAWKAARJAV/rb-greptile-snapshot/pull/4",
-      "id": 5645247004,
-      "issue_url": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/issues/4",
+      "html_url": "https://github.com/HAWKAARJAV/rb-greptile-snapshot/pull/7",
+      "id": 5652218266,
+      "issue_url": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/issues/7",
       "labels": [],
       "locked": false,
       "maintainer_can_modify": false,
-      "merge_commit_sha": "3852901518b48ea80c7d4d25e1204602961788a1",
+      "merge_commit_sha": "ee80f763a2ca50a7c6b243d614b556beb7451d13",
       "mergeable": true,
       "mergeable_state": "clean",
       "merged": false,
       "merged_at": null,
       "merged_by": null,
       "milestone": null,
-      "node_id": "PR_kwDOWGm3-c8AAAABUHuiHA",
-      "number": 4,
-      "patch_url": "https://github.com/HAWKAARJAV/rb-greptile-snapshot/pull/4.patch",
+      "node_id": "PR_kwDOWGm3-c8AAAABUOYBmg",
+      "number": 7,
+      "patch_url": "https://github.com/HAWKAARJAV/rb-greptile-snapshot/pull/7.patch",
       "rebaseable": true,
       "requested_reviewers": [],
       "requested_teams": [],
       "review_comment_url": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/pulls/comments{/number}",
-      "review_comments": 0,
-      "review_comments_url": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/pulls/4/comments",
+      "review_comments": 1,
+      "review_comments_url": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/pulls/7/comments",
       "state": "open",
       "statuses_url": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/statuses/420baea889887b127f1c87d99f728e40f7664996",
       "title": "Retire the legacy delivery column",
-      "updated_at": "2026-12-04T11:03:33Z",
-      "url": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/pulls/4",
+      "updated_at": "2026-12-04T19:44:49Z",
+      "url": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/pulls/7",
       "user": {
         "avatar_url": "https://avatars.githubusercontent.com/u/182406011?v=4",
         "events_url": "https://api.github.com/users/HAWKAARJAV/events{/privacy}",
@@ -357,15 +478,182 @@
         "user_view_type": "public"
       }
     },
-    "review_comments": [],
-    "reviews": []
+    "review_comments": [
+      {
+        "_links": {
+          "html": {
+            "href": "https://github.com/HAWKAARJAV/rb-greptile-snapshot/pull/7#discussion_r4805078915"
+          },
+          "pull_request": {
+            "href": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/pulls/7"
+          },
+          "self": {
+            "href": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/pulls/comments/4805078915"
+          }
+        },
+        "author_association": "NONE",
+        "body": "<a href=\"\"><img alt=\"P1\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/p1.svg?v=9\" align=\"top\"></a> **Older workers lose delivery reads**\n\nDropping `legacy_format` breaks the two active `workers-17` replicas at elm. The supplied deployment snapshot says they keep polling `SELECT id, legacy_format FROM deliveries WHERE delivered_at IS NULL` while this migration runs. Those reads fail once the column is gone, so those workers can no longer pick up deliveries. Retire those replicas before running this migration.",
+        "commit_id": "420baea889887b127f1c87d99f728e40f7664996",
+        "copilot_code_review_severity": null,
+        "copilot_code_review_sources": [],
+        "created_at": "2026-12-04T19:44:46Z",
+        "diff_hunk": "@@ -0,0 +1 @@\n+ALTER TABLE deliveries DROP COLUMN legacy_format;",
+        "html_url": "https://github.com/HAWKAARJAV/rb-greptile-snapshot/pull/7#discussion_r4805078915",
+        "id": 4805078915,
+        "is_copilot_code_review": false,
+        "line": 1,
+        "node_id": "PRRC_kwDOWGm3-c8AAAABHmevgw",
+        "original_commit_id": "420baea889887b127f1c87d99f728e40f7664996",
+        "original_line": 1,
+        "original_position": 1,
+        "original_start_line": null,
+        "path": "migrations/002_retire_format.sql",
+        "position": 1,
+        "pull_request_review_id": 6195706186,
+        "pull_request_url": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/pulls/7",
+        "reactions": {
+          "+1": 0,
+          "-1": 0,
+          "confused": 0,
+          "eyes": 0,
+          "heart": 0,
+          "hooray": 0,
+          "laugh": 0,
+          "rocket": 0,
+          "total_count": 0,
+          "url": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/pulls/comments/4805078915/reactions"
+        },
+        "side": "RIGHT",
+        "start_line": null,
+        "start_side": null,
+        "subject_type": "line",
+        "updated_at": "2026-12-04T19:44:47Z",
+        "url": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/pulls/comments/4805078915",
+        "user": {
+          "avatar_url": "https://avatars.githubusercontent.com/in/867647?v=4",
+          "events_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/events{/privacy}",
+          "followers_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/followers",
+          "following_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/following{/other_user}",
+          "gists_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/gists{/gist_id}",
+          "gravatar_id": "",
+          "html_url": "https://github.com/apps/greptile-apps",
+          "id": 165735046,
+          "login": "greptile-apps[bot]",
+          "node_id": "BOT_kgDOCeDqhg",
+          "organizations_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/orgs",
+          "received_events_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/received_events",
+          "repos_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/repos",
+          "site_admin": false,
+          "starred_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/subscriptions",
+          "type": "Bot",
+          "url": "https://api.github.com/users/greptile-apps%5Bbot%5D",
+          "user_view_type": "public"
+        }
+      }
+    ],
+    "reviews": [
+      {
+        "_links": {
+          "html": {
+            "href": "https://github.com/HAWKAARJAV/rb-greptile-snapshot/pull/7#pullrequestreview-6195706186"
+          },
+          "pull_request": {
+            "href": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/pulls/7"
+          }
+        },
+        "author_association": "NONE",
+        "body": "",
+        "commit_id": "420baea889887b127f1c87d99f728e40f7664996",
+        "copilot_code_review_effort": null,
+        "html_url": "https://github.com/HAWKAARJAV/rb-greptile-snapshot/pull/7#pullrequestreview-6195706186",
+        "id": 6195706186,
+        "is_copilot_code_review": false,
+        "node_id": "PRR_kwDOWGm3-c8AAAABcUr5Sg",
+        "pull_request_url": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/pulls/7",
+        "state": "COMMENTED",
+        "submitted_at": "2026-12-04T19:44:47Z",
+        "user": {
+          "avatar_url": "https://avatars.githubusercontent.com/in/867647?v=4",
+          "events_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/events{/privacy}",
+          "followers_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/followers",
+          "following_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/following{/other_user}",
+          "gists_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/gists{/gist_id}",
+          "gravatar_id": "",
+          "html_url": "https://github.com/apps/greptile-apps",
+          "id": 165735046,
+          "login": "greptile-apps[bot]",
+          "node_id": "BOT_kgDOCeDqhg",
+          "organizations_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/orgs",
+          "received_events_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/received_events",
+          "repos_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/repos",
+          "site_admin": false,
+          "starred_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/subscriptions",
+          "type": "Bot",
+          "url": "https://api.github.com/users/greptile-apps%5Bbot%5D",
+          "user_view_type": "public"
+        }
+      }
+    ]
   },
-  "items": [],
+  "items": [
+    {
+      "author": "greptile-apps[bot]",
+      "author_type": "Bot",
+      "body": "<a href=\"\"><img alt=\"P1\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/p1.svg?v=9\" align=\"top\"></a> **Older workers lose delivery reads**\n\nDropping `legacy_format` breaks the two active `workers-17` replicas at elm. The supplied deployment snapshot says they keep polling `SELECT id, legacy_format FROM deliveries WHERE delivered_at IS NULL` while this migration runs. Those reads fail once the column is gone, so those workers can no longer pick up deliveries. Retire those replicas before running this migration.",
+      "commit": "420baea889887b127f1c87d99f728e40f7664996",
+      "created_at": "2026-12-04T19:44:46Z",
+      "id": 4805078915,
+      "kind": "review_comment",
+      "line": 1,
+      "path": "migrations/002_retire_format.sql",
+      "updated_at": "2026-12-04T19:44:47Z",
+      "url": "https://github.com/HAWKAARJAV/rb-greptile-snapshot/pull/7#discussion_r4805078915"
+    },
+    {
+      "author": "greptile-apps[bot]",
+      "author_type": "Bot",
+      "body": "",
+      "created_at": "2026-12-04T19:44:47Z",
+      "id": 6195706186,
+      "kind": "review",
+      "line": null,
+      "path": null,
+      "state": "COMMENTED",
+      "updated_at": "2026-12-04T19:44:47Z",
+      "url": "https://github.com/HAWKAARJAV/rb-greptile-snapshot/pull/7#pullrequestreview-6195706186"
+    },
+    {
+      "author": "greptile-apps",
+      "author_type": "Bot",
+      "body": "<!-- greptile_comment -->\n\n<!-- greptile_summary -->\n\n<h2>Confidence Score: 4/5<a href=\"https://app.greptile.com/api/retrigger?id=130480273&amp;sig=e95b68b7aa6e97aee34b509c40d4e8a745add74ce4a597e1bb18cd2d5ca3b25a\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/RetriggerDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\"><img alt=\"Retrigger\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\" align=\"right\"></picture></a><a href=\"https://app.greptile.com/-/switch-tenant?tenant=hawkeye&amp;next=%2FHAWKAARJAV%2Frb-greptile-snapshot%2Fpull%2F7&amp;utm_source=greptile_review&amp;utm_medium=github&amp;utm_campaign=view_in_greptile\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptileDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\"><img alt=\"View in Greptile\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\" align=\"right\"></picture></a></h2>\n\n<!-- greptile-risk -->\n\nDo not merge for online deployment until the older workers at elm have been retired.\n\n<h2>Findings</h2>\n\n1. <img alt=\"P1\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/p1.svg?v=9\" align=\"top\">&nbsp;**Older workers lose delivery reads** <a href=\"https://github.com/HAWKAARJAV/rb-greptile-snapshot/pull/7#discussion_r4805078915\">\u25b6</a>\n\n<h3>Summary</h3>\n\nRemoves `legacy_format` from `deliveries`.\n- Deliveries no longer have a separate legacy format column.\n\n<!-- greptile_confidence_score:4 -->\n\n<sub>Reviews (1) \u00b7 Last reviewed commit: [\"Retire the legacy delivery column\"](https://github.com/hawkaarjav/rb-greptile-snapshot/commit/420baea889887b127f1c87d99f728e40f7664996) \u00b7 [Reviewed by Greptile](https://www.greptile.com/?utm_source=greptile_review&utm_medium=github&utm_campaign=review_private)</sub>\n\n<!-- /greptile_comment -->",
+      "created_at": "2026-12-04T19:44:49Z",
+      "id": "body-7",
+      "kind": "pr_body_edit",
+      "line": null,
+      "path": null,
+      "updated_at": "2026-12-04T19:44:49Z",
+      "url": "https://github.com/HAWKAARJAV/rb-greptile-snapshot/pull/7"
+    },
+    {
+      "author": "greptile-apps",
+      "author_type": "App",
+      "body": "Base review\n\nGreptile has reviewed the Pull Request.\n\n1 files reviewed, 1 comments added.",
+      "created_at": "2026-12-04T19:44:50Z",
+      "id": 145315281224,
+      "kind": "check_run",
+      "line": null,
+      "path": null,
+      "updated_at": "2026-12-04T19:44:50Z",
+      "url": "https://github.com/HAWKAARJAV/rb-greptile-snapshot/runs/145315281224"
+    }
+  ],
   "pr": {
-    "created_at": "2026-12-04T11:03:33Z",
+    "created_at": "2026-12-04T18:36:32Z",
     "head_sha": "420baea889887b127f1c87d99f728e40f7664996",
     "owner_login": "HAWKAARJAV",
-    "url": "https://github.com/HAWKAARJAV/rb-greptile-snapshot/pull/4"
+    "url": "https://github.com/HAWKAARJAV/rb-greptile-snapshot/pull/7"
   },
   "source": "github"
 }

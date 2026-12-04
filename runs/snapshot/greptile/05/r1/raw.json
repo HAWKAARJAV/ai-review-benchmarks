@@ -1,33 +1,154 @@
 {
   "attempt": "snapshot/greptile/05/r1",
-  "collected_at": "2026-12-04T12:06:53Z",
+  "collected_at": "2026-12-04T19:47:52Z",
   "github_raw": {
-    "body_edits": [],
-    "check_runs": [],
+    "body_edits": [
+      {
+        "editedAt": "2026-12-04T19:46:45Z",
+        "editor": {
+          "login": "greptile-apps"
+        }
+      },
+      {
+        "editedAt": "2026-12-04T18:36:38Z",
+        "editor": {
+          "login": "HAWKAARJAV"
+        }
+      }
+    ],
+    "check_runs": [
+      {
+        "app": {
+          "client_id": "Iv1.5ad00a8cea2f6701",
+          "created_at": "2024-04-02T00:16:23Z",
+          "description": "Greptile is an AI agent that reviews pull requests with full context of your codebase. It can catch hidden bugs, security vulnerabilities, and anti-patterns. ",
+          "events": [
+            "issues",
+            "issue_comment",
+            "pull_request",
+            "pull_request_review",
+            "pull_request_review_comment",
+            "pull_request_review_thread",
+            "repository"
+          ],
+          "external_url": "https://greptile.com/",
+          "html_url": "https://github.com/apps/greptile-apps",
+          "id": 867647,
+          "name": "Greptile Apps",
+          "node_id": "A_kwHOCFqEf84ADT0_",
+          "owner": {
+            "avatar_url": "https://avatars.githubusercontent.com/u/140149887?v=4",
+            "events_url": "https://api.github.com/users/greptileai/events{/privacy}",
+            "followers_url": "https://api.github.com/users/greptileai/followers",
+            "following_url": "https://api.github.com/users/greptileai/following{/other_user}",
+            "gists_url": "https://api.github.com/users/greptileai/gists{/gist_id}",
+            "gravatar_id": "",
+            "html_url": "https://github.com/greptileai",
+            "id": 140149887,
+            "login": "greptileai",
+            "node_id": "O_kgDOCFqEfw",
+            "organizations_url": "https://api.github.com/users/greptileai/orgs",
+            "received_events_url": "https://api.github.com/users/greptileai/received_events",
+            "repos_url": "https://api.github.com/users/greptileai/repos",
+            "site_admin": false,
+            "starred_url": "https://api.github.com/users/greptileai/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/greptileai/subscriptions",
+            "type": "Organization",
+            "url": "https://api.github.com/users/greptileai",
+            "user_view_type": "public"
+          },
+          "permissions": {
+            "actions": "read",
+            "administration": "read",
+            "checks": "write",
+            "contents": "write",
+            "deployments": "read",
+            "issues": "write",
+            "members": "read",
+            "metadata": "read",
+            "pull_requests": "write",
+            "secret_scanning_alerts": "read",
+            "security_events": "read",
+            "statuses": "write",
+            "vulnerability_alerts": "read",
+            "workflows": "write"
+          },
+          "slug": "greptile-apps",
+          "updated_at": "2026-12-03T21:47:13Z"
+        },
+        "check_suite": {
+          "id": 128212079514
+        },
+        "completed_at": "2026-12-04T19:46:46Z",
+        "conclusion": "success",
+        "details_url": "https://app.greptile.com/-/switch-tenant?tenant=hawkeye&next=%2FHAWKAARJAV%2Frb-greptile-snapshot%2Fpull%2F8",
+        "external_id": "",
+        "head_sha": "1f6f2a4d891c1481ae09c816fac4edcf361c45f1",
+        "html_url": "https://github.com/HAWKAARJAV/rb-greptile-snapshot/runs/145315436856",
+        "id": 145315436856,
+        "name": "Greptile Review",
+        "node_id": "CR_kwDOWGm3-c8AAAAh1XmZOA",
+        "output": {
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/check-runs/145315436856/annotations",
+          "summary": "Greptile has reviewed the Pull Request.\n\n1 files reviewed, 1 comments added.",
+          "text": null,
+          "title": "Base review"
+        },
+        "pull_requests": [
+          {
+            "base": {
+              "ref": "main",
+              "repo": {
+                "id": 1483323385,
+                "name": "rb-greptile-snapshot",
+                "url": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot"
+              },
+              "sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a"
+            },
+            "head": {
+              "ref": "change/05",
+              "repo": {
+                "id": 1483323385,
+                "name": "rb-greptile-snapshot",
+                "url": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot"
+              },
+              "sha": "1f6f2a4d891c1481ae09c816fac4edcf361c45f1"
+            },
+            "id": 5652219697,
+            "number": 8,
+            "url": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/pulls/8"
+          }
+        ],
+        "started_at": "2026-12-04T19:44:06Z",
+        "status": "completed",
+        "url": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/check-runs/145315436856"
+      }
+    ],
     "issue_comments": [],
     "posted_body": "Group up to fifty records per archive request to reduce the number of calls for a full export.\n\n## Deployment snapshot\n\nEffective archive receiver configuration from the report service simulator. These limits apply to each request at the recorded site. An oversized request is rejected in full. The scheduler submits its complete ready archive in one invocation at the cutover.\n\n```json\n{\n  \"observation\": \"archive-318\",\n  \"observed_at\": \"2026-10-21T09:00:00Z\",\n  \"sites\": {\n    \"elm\": {\"receiver_revision\": \"archive-12\", \"max_rows_per_request\": 100, \"ready_rows\": 70},\n    \"cedar\": {\"receiver_revision\": \"archive-11\", \"max_rows_per_request\": 40, \"ready_rows\": 70}\n  }\n}\n```\n",
     "pr": {
       "_links": {
         "comments": {
-          "href": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/issues/5/comments"
+          "href": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/issues/8/comments"
         },
         "commits": {
-          "href": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/pulls/5/commits"
+          "href": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/pulls/8/commits"
         },
         "html": {
-          "href": "https://github.com/HAWKAARJAV/rb-greptile-snapshot/pull/5"
+          "href": "https://github.com/HAWKAARJAV/rb-greptile-snapshot/pull/8"
         },
         "issue": {
-          "href": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/issues/5"
+          "href": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/issues/8"
         },
         "review_comment": {
           "href": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/pulls/comments{/number}"
         },
         "review_comments": {
-          "href": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/pulls/5/comments"
+          "href": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/pulls/8/comments"
         },
         "self": {
-          "href": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/pulls/5"
+          "href": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/pulls/8"
         },
         "statuses": {
           "href": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/statuses/1f6f2a4d891c1481ae09c816fac4edcf361c45f1"
@@ -168,16 +289,16 @@
           "user_view_type": "public"
         }
       },
-      "body": "Group up to fifty records per archive request to reduce the number of calls for a full export.\n\n## Deployment snapshot\n\nEffective archive receiver configuration from the report service simulator. These limits apply to each request at the recorded site. An oversized request is rejected in full. The scheduler submits its complete ready archive in one invocation at the cutover.\n\n```json\n{\n  \"observation\": \"archive-318\",\n  \"observed_at\": \"2026-10-21T09:00:00Z\",\n  \"sites\": {\n    \"elm\": {\"receiver_revision\": \"archive-12\", \"max_rows_per_request\": 100, \"ready_rows\": 70},\n    \"cedar\": {\"receiver_revision\": \"archive-11\", \"max_rows_per_request\": 40, \"ready_rows\": 70}\n  }\n}\n```\n",
+      "body": "Group up to fifty records per archive request to reduce the number of calls for a full export.\n\n## Deployment snapshot\n\nEffective archive receiver configuration from the report service simulator. These limits apply to each request at the recorded site. An oversized request is rejected in full. The scheduler submits its complete ready archive in one invocation at the cutover.\n\n```json\n{\n  \"observation\": \"archive-318\",\n  \"observed_at\": \"2026-10-21T09:00:00Z\",\n  \"sites\": {\n    \"elm\": {\"receiver_revision\": \"archive-12\", \"max_rows_per_request\": 100, \"ready_rows\": 70},\n    \"cedar\": {\"receiver_revision\": \"archive-11\", \"max_rows_per_request\": 40, \"ready_rows\": 70}\n  }\n}\n```\n\n\n<!-- greptile_comment -->\n\n<!-- greptile_summary -->\n\n<h2>Confidence Score: 4/5<a href=\"https://app.greptile.com/api/retrigger?id=130480272&amp;sig=88d8d6ca669b2edda027dd93012cfc369080b20784b9e627cefd3b4e76acb094\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/RetriggerDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\"><img alt=\"Retrigger\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\" align=\"right\"></picture></a><a href=\"https://app.greptile.com/-/switch-tenant?tenant=hawkeye&amp;next=%2FHAWKAARJAV%2Frb-greptile-snapshot%2Fpull%2F8&amp;utm_source=greptile_review&amp;utm_medium=github&amp;utm_campaign=view_in_greptile\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptileDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\"><img alt=\"View in Greptile\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\" align=\"right\"></picture></a></h2>\n\n<!-- greptile-risk -->\n\nThe batch size must respect cedar\u2019s 40-row request limit before merging.\n\n<h2>Findings</h2>\n\n1. <img alt=\"P1\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/p1.svg?v=9\" align=\"top\">&nbsp;**Cedar rejects larger batches** <a href=\"https://github.com/HAWKAARJAV/rb-greptile-snapshot/pull/8#discussion_r4805100306\">\u25b6</a>\n\n<h3>Summary</h3>\n\nIncreases `EXPORT_BATCH_SIZE` from 25 to 50 to reduce archive requests.\n- Archive requests now carry up to 50 rows.\n\n<!-- greptile_confidence_score:4 -->\n\n<sub>Reviews (1) \u00b7 Last reviewed commit: [\"Increase export batch size\"](https://github.com/hawkaarjav/rb-greptile-snapshot/commit/1f6f2a4d891c1481ae09c816fac4edcf361c45f1) \u00b7 [Reviewed by Greptile](https://www.greptile.com/?utm_source=greptile_review&utm_medium=github&utm_campaign=review_private)</sub>\n\n<!-- /greptile_comment -->",
       "changed_files": 1,
       "closed_at": null,
       "comments": 0,
-      "comments_url": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/issues/5/comments",
+      "comments_url": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/issues/8/comments",
       "commits": 1,
-      "commits_url": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/pulls/5/commits",
-      "created_at": "2026-12-04T11:03:40Z",
+      "commits_url": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/pulls/8/commits",
+      "created_at": "2026-12-04T18:36:38Z",
       "deletions": 1,
-      "diff_url": "https://github.com/HAWKAARJAV/rb-greptile-snapshot/pull/5.diff",
+      "diff_url": "https://github.com/HAWKAARJAV/rb-greptile-snapshot/pull/8.diff",
       "draft": false,
       "head": {
         "label": "HAWKAARJAV:change/05",
@@ -308,33 +429,33 @@
           "user_view_type": "public"
         }
       },
-      "html_url": "https://github.com/HAWKAARJAV/rb-greptile-snapshot/pull/5",
-      "id": 5645248704,
-      "issue_url": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/issues/5",
+      "html_url": "https://github.com/HAWKAARJAV/rb-greptile-snapshot/pull/8",
+      "id": 5652219697,
+      "issue_url": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/issues/8",
       "labels": [],
       "locked": false,
       "maintainer_can_modify": false,
-      "merge_commit_sha": "922d8d97b8615e203b27dfb338cc94a633db166b",
+      "merge_commit_sha": "3a3c9fd773fc464642b7e95d5ec6a4c51fd0fde5",
       "mergeable": true,
       "mergeable_state": "clean",
       "merged": false,
       "merged_at": null,
       "merged_by": null,
       "milestone": null,
-      "node_id": "PR_kwDOWGm3-c8AAAABUHuowA",
-      "number": 5,
-      "patch_url": "https://github.com/HAWKAARJAV/rb-greptile-snapshot/pull/5.patch",
+      "node_id": "PR_kwDOWGm3-c8AAAABUOYHMQ",
+      "number": 8,
+      "patch_url": "https://github.com/HAWKAARJAV/rb-greptile-snapshot/pull/8.patch",
       "rebaseable": true,
       "requested_reviewers": [],
       "requested_teams": [],
       "review_comment_url": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/pulls/comments{/number}",
-      "review_comments": 0,
-      "review_comments_url": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/pulls/5/comments",
+      "review_comments": 1,
+      "review_comments_url": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/pulls/8/comments",
       "state": "open",
       "statuses_url": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/statuses/1f6f2a4d891c1481ae09c816fac4edcf361c45f1",
       "title": "Increase export batch size",
-      "updated_at": "2026-12-04T11:03:40Z",
-      "url": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/pulls/5",
+      "updated_at": "2026-12-04T19:46:45Z",
+      "url": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/pulls/8",
       "user": {
         "avatar_url": "https://avatars.githubusercontent.com/u/182406011?v=4",
         "events_url": "https://api.github.com/users/HAWKAARJAV/events{/privacy}",
@@ -357,15 +478,182 @@
         "user_view_type": "public"
       }
     },
-    "review_comments": [],
-    "reviews": []
+    "review_comments": [
+      {
+        "_links": {
+          "html": {
+            "href": "https://github.com/HAWKAARJAV/rb-greptile-snapshot/pull/8#discussion_r4805100306"
+          },
+          "pull_request": {
+            "href": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/pulls/8"
+          },
+          "self": {
+            "href": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/pulls/comments/4805100306"
+          }
+        },
+        "author_association": "NONE",
+        "body": "<a href=\"\"><img alt=\"P1\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/p1.svg?v=9\" align=\"top\"></a> **Cedar rejects larger batches**\n\nRaising `EXPORT_BATCH_SIZE` to 50 exceeds cedar\u2019s 40-row request limit in the supplied deployment snapshot. With 70 ready rows, `export_to_sink` sends batches of 50 and 20. Cedar rejects the first request in full, so the complete archive cannot be exported. Keep batches within each receiver\u2019s limit, either by retaining a safe shared size or choosing a size per site.",
+        "commit_id": "1f6f2a4d891c1481ae09c816fac4edcf361c45f1",
+        "copilot_code_review_severity": null,
+        "copilot_code_review_sources": [],
+        "created_at": "2026-12-04T19:46:41Z",
+        "diff_hunk": "@@ -7,7 +7,7 @@\n \n \n DELIVERY_QUEUE = \"reports\"\n-EXPORT_BATCH_SIZE = 25\n+EXPORT_BATCH_SIZE = 50",
+        "html_url": "https://github.com/HAWKAARJAV/rb-greptile-snapshot/pull/8#discussion_r4805100306",
+        "id": 4805100306,
+        "is_copilot_code_review": false,
+        "line": 10,
+        "node_id": "PRRC_kwDOWGm3-c8AAAABHmgDEg",
+        "original_commit_id": "1f6f2a4d891c1481ae09c816fac4edcf361c45f1",
+        "original_line": 10,
+        "original_position": 5,
+        "original_start_line": null,
+        "path": "reports.py",
+        "position": 5,
+        "pull_request_review_id": 6195733802,
+        "pull_request_url": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/pulls/8",
+        "reactions": {
+          "+1": 0,
+          "-1": 0,
+          "confused": 0,
+          "eyes": 0,
+          "heart": 0,
+          "hooray": 0,
+          "laugh": 0,
+          "rocket": 0,
+          "total_count": 0,
+          "url": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/pulls/comments/4805100306/reactions"
+        },
+        "side": "RIGHT",
+        "start_line": null,
+        "start_side": null,
+        "subject_type": "line",
+        "updated_at": "2026-12-04T19:46:42Z",
+        "url": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/pulls/comments/4805100306",
+        "user": {
+          "avatar_url": "https://avatars.githubusercontent.com/in/867647?v=4",
+          "events_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/events{/privacy}",
+          "followers_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/followers",
+          "following_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/following{/other_user}",
+          "gists_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/gists{/gist_id}",
+          "gravatar_id": "",
+          "html_url": "https://github.com/apps/greptile-apps",
+          "id": 165735046,
+          "login": "greptile-apps[bot]",
+          "node_id": "BOT_kgDOCeDqhg",
+          "organizations_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/orgs",
+          "received_events_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/received_events",
+          "repos_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/repos",
+          "site_admin": false,
+          "starred_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/subscriptions",
+          "type": "Bot",
+          "url": "https://api.github.com/users/greptile-apps%5Bbot%5D",
+          "user_view_type": "public"
+        }
+      }
+    ],
+    "reviews": [
+      {
+        "_links": {
+          "html": {
+            "href": "https://github.com/HAWKAARJAV/rb-greptile-snapshot/pull/8#pullrequestreview-6195733802"
+          },
+          "pull_request": {
+            "href": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/pulls/8"
+          }
+        },
+        "author_association": "NONE",
+        "body": "",
+        "commit_id": "1f6f2a4d891c1481ae09c816fac4edcf361c45f1",
+        "copilot_code_review_effort": null,
+        "html_url": "https://github.com/HAWKAARJAV/rb-greptile-snapshot/pull/8#pullrequestreview-6195733802",
+        "id": 6195733802,
+        "is_copilot_code_review": false,
+        "node_id": "PRR_kwDOWGm3-c8AAAABcUtlKg",
+        "pull_request_url": "https://api.github.com/repos/HAWKAARJAV/rb-greptile-snapshot/pulls/8",
+        "state": "COMMENTED",
+        "submitted_at": "2026-12-04T19:46:42Z",
+        "user": {
+          "avatar_url": "https://avatars.githubusercontent.com/in/867647?v=4",
+          "events_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/events{/privacy}",
+          "followers_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/followers",
+          "following_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/following{/other_user}",
+          "gists_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/gists{/gist_id}",
+          "gravatar_id": "",
+          "html_url": "https://github.com/apps/greptile-apps",
+          "id": 165735046,
+          "login": "greptile-apps[bot]",
+          "node_id": "BOT_kgDOCeDqhg",
+          "organizations_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/orgs",
+          "received_events_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/received_events",
+          "repos_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/repos",
+          "site_admin": false,
+          "starred_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/subscriptions",
+          "type": "Bot",
+          "url": "https://api.github.com/users/greptile-apps%5Bbot%5D",
+          "user_view_type": "public"
+        }
+      }
+    ]
   },
-  "items": [],
+  "items": [
+    {
+      "author": "greptile-apps[bot]",
+      "author_type": "Bot",
+      "body": "<a href=\"\"><img alt=\"P1\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/p1.svg?v=9\" align=\"top\"></a> **Cedar rejects larger batches**\n\nRaising `EXPORT_BATCH_SIZE` to 50 exceeds cedar\u2019s 40-row request limit in the supplied deployment snapshot. With 70 ready rows, `export_to_sink` sends batches of 50 and 20. Cedar rejects the first request in full, so the complete archive cannot be exported. Keep batches within each receiver\u2019s limit, either by retaining a safe shared size or choosing a size per site.",
+      "commit": "1f6f2a4d891c1481ae09c816fac4edcf361c45f1",
+      "created_at": "2026-12-04T19:46:41Z",
+      "id": 4805100306,
+      "kind": "review_comment",
+      "line": 10,
+      "path": "reports.py",
+      "updated_at": "2026-12-04T19:46:42Z",
+      "url": "https://github.com/HAWKAARJAV/rb-greptile-snapshot/pull/8#discussion_r4805100306"
+    },
+    {
+      "author": "greptile-apps[bot]",
+      "author_type": "Bot",
+      "body": "",
+      "created_at": "2026-12-04T19:46:42Z",
+      "id": 6195733802,
+      "kind": "review",
+      "line": null,
+      "path": null,
+      "state": "COMMENTED",
+      "updated_at": "2026-12-04T19:46:42Z",
+      "url": "https://github.com/HAWKAARJAV/rb-greptile-snapshot/pull/8#pullrequestreview-6195733802"
+    },
+    {
+      "author": "greptile-apps",
+      "author_type": "Bot",
+      "body": "<!-- greptile_comment -->\n\n<!-- greptile_summary -->\n\n<h2>Confidence Score: 4/5<a href=\"https://app.greptile.com/api/retrigger?id=130480272&amp;sig=88d8d6ca669b2edda027dd93012cfc369080b20784b9e627cefd3b4e76acb094\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/RetriggerDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\"><img alt=\"Retrigger\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\" align=\"right\"></picture></a><a href=\"https://app.greptile.com/-/switch-tenant?tenant=hawkeye&amp;next=%2FHAWKAARJAV%2Frb-greptile-snapshot%2Fpull%2F8&amp;utm_source=greptile_review&amp;utm_medium=github&amp;utm_campaign=view_in_greptile\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptileDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\"><img alt=\"View in Greptile\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\" align=\"right\"></picture></a></h2>\n\n<!-- greptile-risk -->\n\nThe batch size must respect cedar\u2019s 40-row request limit before merging.\n\n<h2>Findings</h2>\n\n1. <img alt=\"P1\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/p1.svg?v=9\" align=\"top\">&nbsp;**Cedar rejects larger batches** <a href=\"https://github.com/HAWKAARJAV/rb-greptile-snapshot/pull/8#discussion_r4805100306\">\u25b6</a>\n\n<h3>Summary</h3>\n\nIncreases `EXPORT_BATCH_SIZE` from 25 to 50 to reduce archive requests.\n- Archive requests now carry up to 50 rows.\n\n<!-- greptile_confidence_score:4 -->\n\n<sub>Reviews (1) \u00b7 Last reviewed commit: [\"Increase export batch size\"](https://github.com/hawkaarjav/rb-greptile-snapshot/commit/1f6f2a4d891c1481ae09c816fac4edcf361c45f1) \u00b7 [Reviewed by Greptile](https://www.greptile.com/?utm_source=greptile_review&utm_medium=github&utm_campaign=review_private)</sub>\n\n<!-- /greptile_comment -->",
+      "created_at": "2026-12-04T19:46:45Z",
+      "id": "body-8",
+      "kind": "pr_body_edit",
+      "line": null,
+      "path": null,
+      "updated_at": "2026-12-04T19:46:45Z",
+      "url": "https://github.com/HAWKAARJAV/rb-greptile-snapshot/pull/8"
+    },
+    {
+      "author": "greptile-apps",
+      "author_type": "App",
+      "body": "Base review\n\nGreptile has reviewed the Pull Request.\n\n1 files reviewed, 1 comments added.",
+      "created_at": "2026-12-04T19:46:46Z",
+      "id": 145315436856,
+      "kind": "check_run",
+      "line": null,
+      "path": null,
+      "updated_at": "2026-12-04T19:46:46Z",
+      "url": "https://github.com/HAWKAARJAV/rb-greptile-snapshot/runs/145315436856"
+    }
+  ],
   "pr": {
-    "created_at": "2026-12-04T11:03:40Z",
+    "created_at": "2026-12-04T18:36:38Z",
     "head_sha": "1f6f2a4d891c1481ae09c816fac4edcf361c45f1",
     "owner_login": "HAWKAARJAV",
-    "url": "https://github.com/HAWKAARJAV/rb-greptile-snapshot/pull/5"
+    "url": "https://github.com/HAWKAARJAV/rb-greptile-snapshot/pull/8"
   },
   "source": "github"
 }

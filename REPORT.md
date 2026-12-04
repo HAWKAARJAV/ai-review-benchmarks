@@ -17,7 +17,7 @@ snapshot appended to the PR description.
 | --- | --- | --- | --- | --- | --- |
 | CodeRabbit | 4 (1 partial) | 2 | **3** | 0 | 1 |
 | Proofline | 4 | 2 | 0 (2 partial) | 0 | **3** |
-| Greptile | 4 | 2 | no response | 0 | 0 |
+| Greptile | 4 | 2 | no response in window† | 0 | 0 |
 | Gemini Code Assist | no response | no response | no response | - | - |
 | Claude baseline | not run | not run | not run | - | - |
 
@@ -29,11 +29,13 @@ Per case (`code`):
 | Proofline | caught | caught | caught | missed | missed | caught | clean | clean |
 | Greptile | caught | caught | caught | missed | missed | caught | clean | clean |
 
+† Greptile reviewed all three `snapshot` PRs 68 to 70 minutes after they opened, outside the 60-minute window, so they are not scored. Read afterwards, each named the affected site (elm `workers-17`, cedar's 40-row limit, elm's missing `report-dispatch` worker). Scored, they would have been 3/3. The likely cause is first-time indexing of a newly connected repository.
+
 \* CodeRabbit said to "confirm that no outside reports or services read the column", but never said those readers would fail, and rated the risk low. The first pass scored it a catch, and the second reader called it partial. The stricter reading was kept (see the disputes). A partial counts as a miss.
 
 Denominators: 3 distinct providers with completed reviews, 8 distinct cases,
 30 completed provider-case-condition observations, 0 repeats. 14 attempts got
-no response after a retry, and 11 baseline attempts were not run. Full table:
+no response in the window after a retry (3 of them, Greptile `snapshot`, after a second retry), and 11 baseline attempts were not run. Full table:
 [results/report.md](results/report.md).
 
 ## What stands out
@@ -41,7 +43,7 @@ no response after a retry, and 11 baseline attempts were not run. Full table:
 * **The three providers tie in `code`: each caught the four code-visible bugs (01, 02, 03, 06), and none raised a false alarm.** None
   of them flagged case 05 from the code alone. Nothing in the repository states a receiver limit, so
   that miss is expected.
-* **Context changed the outcome for one provider only.** With the snapshot in the PR description,
+* **Context changed the outcome for one provider inside the window.** With the snapshot in the PR description,
   CodeRabbit named the affected site every time (elm `workers-17`, cedar's 40-row limit, elm's
   missing `report-dispatch` worker). Proofline described the right mechanism for 04 and 06 but
   reasoned from the README, never named a site, and missed 05.
@@ -67,7 +69,7 @@ Proofline, case 04, concurrent-upgrade race:
 
 * **The answer key is code.** 25 checks run on every build: each pinned commit equals its patch, each
   defect probe passes on base and fails only on its own case, and the claim probes for 07 and 08 pass.
-* **46 unit tests** cover the ledger, the collector, claim extraction, label validation and scoring.
+* **50 unit tests** cover the ledger, the collector, claim extraction, label validation and scoring.
   I broke the scoring rule and the time-window rule on purpose, and the tests caught both.
 * **A fresh clone found a real bug:** the baseline read pinned commits that a fresh clone does not
   have yet. It is fixed and tested.
@@ -92,7 +94,7 @@ Proofline, case 04, concurrent-upgrade race:
 | --- | --- |
 | CodeRabbit | Trial plan: 10 included reviews per hour. The 11th used usage-based billing ($0.25, waived). |
 | Gemini Code Assist | No activity of any kind on 11 PRs, or on 11 fresh PRs after the install was confirmed. The GitHub installation lists both run repositories, and an explicit `/gemini review` comment on one PR got no reply within 4 minutes (diagnostic only, not scored). Its install page says the app needs Google Cloud setup, which was not completed. Recorded as `error`, then `no_response`. |
-| Greptile `snapshot` | Same as Gemini on its 3 PRs, while the same account reviewed the `code` repository within two minutes. Greptile's dashboard lists only `rb-greptile-code`, so the `snapshot` repository was never connected on Greptile's side. |
+| Greptile `snapshot` | Same as Gemini on its first 6 PRs, while the same account reviewed the `code` repository within two minutes. Greptile's dashboard listed only `rb-greptile-code`: the `snapshot` repository was never connected on Greptile's side. After connecting it, a second retry got reviews at 68 to 70 minutes, past the window. Recorded as `no_response`; the late reviews stay on the PRs ([#7](https://github.com/HAWKAARJAV/rb-greptile-snapshot/pull/7), [#8](https://github.com/HAWKAARJAV/rb-greptile-snapshot/pull/8), [#9](https://github.com/HAWKAARJAV/rb-greptile-snapshot/pull/9)). |
 | Claude baseline | Implemented and unit-tested, not run: no Console credits. Recorded as `unattempted`. |
 
 ## Limitations that could change the conclusion
