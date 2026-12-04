@@ -109,4 +109,20 @@ catches the bug but adds two false warnings shows both.
 
 ## Amendments
 
-None yet.
+**2026-12-04, during collection, before any grading.**
+
+1. *What counts as the first response.* Greptile and CodeRabbit write part of
+   their review by editing the PR description, and all three working
+   providers post a check run. The first collector read only comments,
+   reviews and inline comments, so four Greptile reviews were wrongly
+   recorded as `no_response`. The first response now also includes
+   (a) text a non-owner appended to the PR description, attributed with
+   GitHub's edit history, and (b) check-run output on the head commit. The
+   ledger keeps both the wrong and the corrected status for those attempts.
+2. *Retrying a setup failure.* An attempt with no activity of any kind 40+
+   minutes after its PR opened is recorded as `error` with a note. After
+   the owner fixes the app installation, `open-prs --retry` closes the old PR
+   without a comment and opens a fresh one from the same branch, linked by
+   `retry_of`. This is a retry of a failed setup, not a repeat for variability.
+
+Neither change alters what earns credit.
