@@ -1,31 +1,81 @@
-# AI Review Benchmarks
+# AI review benchmark: which reviewer catches what, proven by running code
 
-**Build a system for comparing AI pull request reviewers, then use it to run as many distinct reviewers as you can on the same changes.** We give you a Python application, eight review cases, and a way to deploy the application to AWS. You own the experiment: how to add a reviewer, what each reviewer sees, how to capture its first response, and how to decide whether a finding is right.
+Proofline, Greptile and CodeRabbit each reviewed the same eight pull requests, each in its own private repository, under scoring rules committed before the first review. Every catch and every miss traces to the reviewer's original comment and to a probe: a small test that passes on the base commit and fails on the case commit.
 
-At Proofline, a useful review helps an engineer decide what to change before shipping. A reviewer might catch a real bug, warn about a problem the code already handles, or correctly say that it needs deployment information to tell. We want to see whether your benchmark can distinguish those outcomes. This challenge is especially suited to software engineering intern candidates. You can find our internship, founding engineering role, and application instructions on the [Proofline careers page](https://proofline.sh/careers/).
+**Submission by Aarjav Jain ([@HAWKAARJAV](https://github.com/HAWKAARJAV)) for the Software Engineering Intern (Developer Tools) role.**
+Full write-up: [REPORT.md](REPORT.md) · Operator guide: [BENCHMARK.md](BENCHMARK.md) · Rules: [benchmark/protocol.md](benchmark/protocol.md) · Original brief: [docs/challenge.md](docs/challenge.md)
 
-## What we look for
+## Results
 
-| What matters | What to show in your submission |
+| Reviewer | Code only: bugs caught (of 6) | Correct changes left clean (of 2) | With deployment snapshot: caught (of 3) | Unsupported claims | Real bugs found outside the key |
+| --- | --- | --- | --- | --- | --- |
+| CodeRabbit | 4 | 2 | **3** | 0 | 1 |
+| Proofline | 4 | 2 | 0 (2 partial) | 0 | **3** |
+| Greptile | 4 | 2 | no response in window\* | 0 | 0 |
+| Gemini Code Assist | no response | no response | no response | | |
+
+- **On code alone the three tie.** Each caught cases 01, 02, 03 and 06 with no false alarms. All missed 05, which depends on a receiver limit the code never states.
+- **Deployment context separates them.** With the snapshot in the PR description, CodeRabbit named the affected site 3 of 3 times. Proofline described the right mechanism on 04 and 06 but named no site.
+- **Proofline found a real bug nobody planted.** Two console processes upgrading the same database can both replay a migration. A probe confirms it fails on cases 04 and 07 and passes on base.
+
+3 providers with completed reviews, 8 cases, 30 scored observations, 0 repeats. \*Greptile's snapshot reviews arrived at 68 to 70 minutes, past the 60-minute window, so they are not scored. Every missing cell and why is in [REPORT.md](REPORT.md#coverage-stops).
+
+## Check it yourself in two commands
+
+Python 3.10+, Git and SQLite. No packages.
+
+```sh
+python3 -m unittest discover -s tests -t .   # 50 harness tests
+python3 -m bench all                         # proves the answer key (25/25), extracts claims, scores, rewrites results/report.md
+```
+
+`bench all` reads only committed data, so it reproduces every number above. CI runs both and fails if the report is out of date.
+
+## How a catch is decided
+
+1. **The answer key is code.** Each planted bug has a probe in [`probes/`](probes). `bench verify-key` checks that every probe passes on base and fails only on its own case, and that each pinned commit equals its published patch.
+2. **Rules before results.** The protocol was committed at 14:27 IST. The first review was requested at 14:59 IST. A catch must explain how the bug happens, not just point at the line.
+3. **Isolation.** Each reviewer worked in its own private repository holding only the app code, so none could see the harness, the answer key or another reviewer's comments.
+4. **Nothing is lost.** Raw GitHub payloads (reviews, inline comments, PR-description edits, check runs) are stored unchanged in `runs/`, and every attempt is a line in the append-only `runs/ledger.jsonl`.
+5. **Labels are checked.** One label per claim in [`grading/labels.jsonl`](grading/labels.jsonl). A second, blind reader re-graded the judgement calls. The one disagreement went to the stricter label, which moved CodeRabbit from 5/6 to 4/6 ([disputes](grading/disputes.md)).
+
+## One result, end to end
+
+Proofline on case 04: commit `420baea`, then the [original comment](https://github.com/HAWKAARJAV/rb-proofline-code/pull/4#discussion_r4798406028), then [`probes/extra/test_x_concurrent_migrate.py`](probes/extra/test_x_concurrent_migrate.py), which forces the interleaving. Result: OK on base, `no such column: "legacy_format"` on 04. Scored `valid_extra`: a real bug, but not the planted one.
+
+## Proofline reviewed this PR
+
+Proofline reported 7 findings on this harness. I checked each one: all 7 were real, and each is fixed with a test that fails on the old code. The only disagreement was severity on one of them. The table is in the PR description.
+
+## Add the next reviewer
+
+```sh
+OWNER=<your GitHub user or org>
+python3 -m bench prepare-repo --provider <name> --condition code --owner "$OWNER" --execute
+# install the reviewer's GitHub App on $OWNER/rb-<name>-code only
+python3 -m bench open-prs --provider <name> --condition code --owner "$OWNER" --execute
+python3 -m bench collect --provider <name> && python3 -m bench all
+```
+
+Every command is a dry run unless `--execute` is given. Interrupted runs resume from the ledger, and `open-prs --retry` reopens only the failed attempts. Details: [BENCHMARK.md](BENCHMARK.md).
+
+## Limitations that could change the conclusion
+
+- Each reviewer and case ran once. One label change already moved a score by a full case.
+- Eight related changes in one small app. The cases are public, so a reviewer may have seen them.
+- Grading was AI-assisted. The answer key is code; the labels on borderline comments are judgement.
+- Gemini needed a Google Cloud setup that was not completed, and the AWS deployment trace was not run.
+
+## Map
+
+| Path | What it is |
 | --- | --- |
-| **A benchmark another engineer can operate** | Show how to add the next provider, run the same cases, recover from an interrupted run, and trace a score back to the original review. Include the commands you actually used. |
-| **Breadth of real reviews** | Start with two providers to prove the workflow, then add as many distinct reviewers as your free allowances permit. Show a provider-by-case table with completed reviews, quota stops, errors, and unattempted cases. An integration counts toward provider coverage once you have an actual review from it. |
-| **A fair experiment** | Decide what earns credit before reading the output. Pin the code, settings, and deployment context. Explain how you kept answer keys, prior reviews, and other providers’ comments out of each run. Show how you checked one disputed or surprising finding. |
-| **Working knowledge of the systems** | Trace one commit from a GitHub PR through CI, deployment to your AWS account, and a verified invocation. Link the evidence for each step. Explain which facts came from the live deployment and which came from a supplied case snapshot. |
+| `bench/` | The harness: prepare repos, open PRs, collect, extract claims, verify the key, score, report |
+| `probes/`, `probes/extra/` | Answer-key probes, and probes for findings outside the key |
+| `benchmark/` | Protocol, answer key, provider settings |
+| `runs/` | Ledger and untouched raw reviews per provider, case and condition |
+| `grading/` | Labels, the blind sheet, the second reader and disputes |
+| `results/report.md` | Generated tables |
+| `tests/` | Harness tests |
 
-## Run the experiment
-
-1. **Make a private working copy.** Use **Use this template → Create a new repository → Private** and copy the default branch. Build the benchmark in that repository. Run the report service once, then inspect a proposed change and decide how you would establish its effect. [Application guide](docs/report-service.md) · [Eight review cases](cases/README.md)
-2. **Set the protocol and isolate the inputs.** Choose the common batch, review window, and scoring rules before the first run. Keep each provider’s review repository separate from your harness, results, and graders’ notes. If a provider can search old PRs or learn across repositories, record what you could control. If you use some cases to tune the system, reserve fresh cases for evaluation and identify any you already used. [Experiment guide](docs/experiment.md)
-3. **Run CI and deploy the sample.** The starter includes PR checks and a manually triggered GitHub Actions deployment. Deploy a known revision, verify the report it delivered, save the workflow link and receipt, then delete the stack. Use that experience to decide how your benchmark will pin, collect, and replay evidence. [AWS deployment](docs/aws.md) · [GitHub Actions setup](docs/github-aws.md)
-4. **Expand coverage and report the denominators.** Five reviewers completing eight cases gives 40 provider–case observations on eight changes. Rerunning a pair measures variability. Report distinct providers, distinct cases, completed pairs, and repeats separately. Compare providers on their shared cases and show the whole table so readers can see what is missing.
-
-## Aim for $0 out of pocket
-
-Eligible new AWS customers get $100 in signup credits and can earn up to $100 more. Select the Free plan if eligible, check your balance and service availability, and tear down the deployment after collecting your receipt. Private GitHub repositories can use their plan’s included Actions allowance. Check the remaining allowance before scheduling a batch. [AWS Free Tier](https://aws.amazon.com/free/) · [GitHub Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions)
-
-Many reviewers offer free reviews, credits, or trials. Greptile lists a free Starter credit allowance, CodeRabbit offers a trial, and Proofline offers hosted review credit. Look for other reviewers too. Verify that the offer covers full reviews on **private** PRs, check expiry and automatic billing, and stop at the free limit. A $0 run is achievable within eligible allowances. Record any limit you hit so the next person can plan their run. [Greptile plans](https://www.greptile.com/pricing) · [CodeRabbit plans](https://www.coderabbit.ai/pricing) · [Proofline plans](https://proofline.sh/pricing/)
-
-## Submit your work
-
-Open a PR in your private working repository with your benchmark code, rerun instructions, coverage table, and a short report. Pick one result and take us from the commit and original review comment to the behavior you verified and the score you assigned. Explain one limitation that could change your conclusion. Give the hiring team read access to the PR and its evidence, and share the link through the application route for your role. [Proofline careers](https://proofline.sh/careers/)
+Built with AI coding tools, as Proofline encourages; every number here is checked by code, not taken on trust.
