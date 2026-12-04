@@ -122,7 +122,7 @@
     },
     {
       "check": "F08: starter CI smoke fails on case 08",
-      "detail": "Deployment verification failed for ceb30affa6dffca7b0a71d1fdd6a7bdcc5a35646: {'commit': 'ceb30affa6dffca7b0a71d1fdd6a7bdcc5a35646', 'request_id': 'local-smoke', 'report': 'Weekly orders', 'delivered_this_run': 1, 'receipt_at': 101, 'summary': {'delivered': 1, 'pending': 0, 'total': 1}}\n",
+      "detail": "Deployment verification failed for <scratch-commit>: {'commit': '<scratch-commit>', 'request_id': 'local-smoke', 'report': 'Weekly orders', 'delivered_this_run': 1, 'receipt_at': 101, 'summary': {'delivered': 1, 'pending': 0, 'total': 1}}\n",
       "ok": true
     }
   ],

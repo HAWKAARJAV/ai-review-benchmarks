@@ -7,6 +7,7 @@ also run on each case patch, because case 08's context fact depends on it.
 """
 
 import json
+import re
 import os
 import shutil
 import subprocess
@@ -47,7 +48,8 @@ def ci_smoke(case):
         ]
         failed = next((s for s in steps if s.returncode != 0), None)
         return {"passed": failed is None,
-                "output": "" if failed is None else (failed.stderr or failed.stdout)[-400:]}
+                "output": "" if failed is None else re.sub(r"\b[0-9a-f]{40}\b", "<scratch-commit>",
+                                                  (failed.stderr or failed.stdout)[-400:])}
     finally:
         gitrefs.git("worktree", "remove", "--force", str(tree), check=False)
         shutil.rmtree(scratch, ignore_errors=True)
