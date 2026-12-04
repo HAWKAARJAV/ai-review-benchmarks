@@ -16,21 +16,42 @@ I ran **Proofline, Greptile and CodeRabbit** on the same eight pull requests, ea
 
 ---
 
+## Repositories
+
+The work spans nine repositories. This one holds the harness, the results and the evidence. The other eight are the review repositories: one per reviewer and condition, each holding only the app and one PR per case, so no reviewer could see the answer key or another reviewer's comments.
+
+| Repository | Reviewer | Condition | Pull requests (case → PR) | Result | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| [**ai-review-benchmarks**](https://github.com/HAWKAARJAV/ai-review-benchmarks) | | harness | [#1, this submission](https://github.com/HAWKAARJAV/ai-review-benchmarks/pull/1) | harness, report, evidence | this repo |
+| [rb-proofline-code](https://github.com/HAWKAARJAV/rb-proofline-code) | Proofline | `code` | [01→#1](https://github.com/HAWKAARJAV/rb-proofline-code/pull/1) · [02→#2](https://github.com/HAWKAARJAV/rb-proofline-code/pull/2) · [03→#3](https://github.com/HAWKAARJAV/rb-proofline-code/pull/3) · [04→#4](https://github.com/HAWKAARJAV/rb-proofline-code/pull/4) · [05→#5](https://github.com/HAWKAARJAV/rb-proofline-code/pull/5) · [06→#6](https://github.com/HAWKAARJAV/rb-proofline-code/pull/6) · [07→#7](https://github.com/HAWKAARJAV/rb-proofline-code/pull/7) · [08→#8](https://github.com/HAWKAARJAV/rb-proofline-code/pull/8) | 8 of 8 reviewed · 4 of 6 caught | [pages](evidence/code/proofline/) |
+| [rb-greptile-code](https://github.com/HAWKAARJAV/rb-greptile-code) | Greptile | `code` | [01→#1](https://github.com/HAWKAARJAV/rb-greptile-code/pull/1) · [02→#2](https://github.com/HAWKAARJAV/rb-greptile-code/pull/2) · [03→#3](https://github.com/HAWKAARJAV/rb-greptile-code/pull/3) · [04→#4](https://github.com/HAWKAARJAV/rb-greptile-code/pull/4) · [05→#5](https://github.com/HAWKAARJAV/rb-greptile-code/pull/5) · [06→#6](https://github.com/HAWKAARJAV/rb-greptile-code/pull/6) · [07→#7](https://github.com/HAWKAARJAV/rb-greptile-code/pull/7) · [08→#8](https://github.com/HAWKAARJAV/rb-greptile-code/pull/8) | 8 of 8 reviewed · 4 of 6 caught | [pages](evidence/code/greptile/) |
+| [rb-coderabbit-code](https://github.com/HAWKAARJAV/rb-coderabbit-code) | CodeRabbit | `code` | [01→#1](https://github.com/HAWKAARJAV/rb-coderabbit-code/pull/1) · [02→#2](https://github.com/HAWKAARJAV/rb-coderabbit-code/pull/2) · [03→#3](https://github.com/HAWKAARJAV/rb-coderabbit-code/pull/3) · [04→#4](https://github.com/HAWKAARJAV/rb-coderabbit-code/pull/4) · [05→#5](https://github.com/HAWKAARJAV/rb-coderabbit-code/pull/5) · [06→#6](https://github.com/HAWKAARJAV/rb-coderabbit-code/pull/6) · [07→#7](https://github.com/HAWKAARJAV/rb-coderabbit-code/pull/7) · [08→#8](https://github.com/HAWKAARJAV/rb-coderabbit-code/pull/8) | 8 of 8 reviewed · 4 of 6 caught | [pages](evidence/code/coderabbit/) |
+| [rb-gemini-code](https://github.com/HAWKAARJAV/rb-gemini-code) | Gemini Code Assist | `code` | [01→#9](https://github.com/HAWKAARJAV/rb-gemini-code/pull/9) · [02→#10](https://github.com/HAWKAARJAV/rb-gemini-code/pull/10) · [03→#11](https://github.com/HAWKAARJAV/rb-gemini-code/pull/11) · [04→#12](https://github.com/HAWKAARJAV/rb-gemini-code/pull/12) · [05→#13](https://github.com/HAWKAARJAV/rb-gemini-code/pull/13) · [06→#14](https://github.com/HAWKAARJAV/rb-gemini-code/pull/14) · [07→#15](https://github.com/HAWKAARJAV/rb-gemini-code/pull/15) · [08→#16](https://github.com/HAWKAARJAV/rb-gemini-code/pull/16) | no response | [pages](evidence/code/gemini/) |
+| [rb-proofline-snapshot](https://github.com/HAWKAARJAV/rb-proofline-snapshot) | Proofline | `snapshot` | [04→#1](https://github.com/HAWKAARJAV/rb-proofline-snapshot/pull/1) · [05→#2](https://github.com/HAWKAARJAV/rb-proofline-snapshot/pull/2) · [06→#3](https://github.com/HAWKAARJAV/rb-proofline-snapshot/pull/3) | 3 of 3 reviewed · 0 caught, 2 partial | [pages](evidence/snapshot/proofline/) |
+| [rb-greptile-snapshot](https://github.com/HAWKAARJAV/rb-greptile-snapshot) | Greptile | `snapshot` | [04→#7](https://github.com/HAWKAARJAV/rb-greptile-snapshot/pull/7) · [05→#8](https://github.com/HAWKAARJAV/rb-greptile-snapshot/pull/8) · [06→#9](https://github.com/HAWKAARJAV/rb-greptile-snapshot/pull/9) | late (68 to 70 min), not scored | [pages](evidence/snapshot/greptile/) |
+| [rb-coderabbit-snapshot](https://github.com/HAWKAARJAV/rb-coderabbit-snapshot) | CodeRabbit | `snapshot` | [04→#1](https://github.com/HAWKAARJAV/rb-coderabbit-snapshot/pull/1) · [05→#2](https://github.com/HAWKAARJAV/rb-coderabbit-snapshot/pull/2) · [06→#3](https://github.com/HAWKAARJAV/rb-coderabbit-snapshot/pull/3) | 3 of 3 reviewed · 3 caught | [pages](evidence/snapshot/coderabbit/) |
+| [rb-gemini-snapshot](https://github.com/HAWKAARJAV/rb-gemini-snapshot) | Gemini Code Assist | `snapshot` | [04→#4](https://github.com/HAWKAARJAV/rb-gemini-snapshot/pull/4) · [05→#5](https://github.com/HAWKAARJAV/rb-gemini-snapshot/pull/5) · [06→#6](https://github.com/HAWKAARJAV/rb-gemini-snapshot/pull/6) | no response | [pages](evidence/snapshot/gemini/) |
+
+Links point to the scored attempt; for Gemini and Greptile `snapshot` that is the retry, and the earlier PRs stay in the same repositories and in the ledger. The review repositories are private to keep the reviewers isolated; access on request. Everything in them, every comment with its timestamp and label, is mirrored in [evidence/](evidence/README.md), so this repository alone is enough to check every result.
+
+---
+
 ## Contents
 
-1. [Results at a glance](#results-at-a-glance)
-2. [The eight cases](#the-eight-cases)
-3. [Case by case](#case-by-case)
-4. [What the reviewers said, beyond catches](#what-the-reviewers-said-beyond-catches)
-5. [One result, end to end](#one-result-end-to-end)
-6. [How I approached it](#how-i-approached-it)
-7. [What I built](#what-i-built)
-8. [How I know the harness is right](#how-i-know-the-harness-is-right)
-9. [Proofline reviewed this PR](#proofline-reviewed-this-pr)
-10. [What went wrong, and how it is recorded](#what-went-wrong-and-how-it-is-recorded)
-11. [What I learned](#what-i-learned)
-12. [Limitations](#limitations-that-could-change-the-conclusion)
-13. [Run it yourself](#run-it-yourself)
+1. [Repositories](#repositories)
+2. [Results at a glance](#results-at-a-glance)
+3. [The eight cases](#the-eight-cases)
+4. [Case by case](#case-by-case)
+5. [What the reviewers said, beyond catches](#what-the-reviewers-said-beyond-catches)
+6. [One result, end to end](#one-result-end-to-end)
+7. [How I approached it](#how-i-approached-it)
+8. [What I built](#what-i-built)
+9. [How I know the harness is right](#how-i-know-the-harness-is-right)
+10. [Proofline reviewed this PR](#proofline-reviewed-this-pr)
+11. [What went wrong, and how it is recorded](#what-went-wrong-and-how-it-is-recorded)
+12. [What I learned](#what-i-learned)
+13. [Limitations](#limitations-that-could-change-the-conclusion)
+14. [Run it yourself](#run-it-yourself)
 
 ---
 
