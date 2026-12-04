@@ -1,0 +1,23 @@
+{"claim_id":"59d0cf13a297","label":"valid_extra","probe":"probes.extra.test_x_concurrent_migrate","reason":"Says migrate reads user_version before it opens the transaction, so a second concurrent upgrader replays DROP COLUMN and fails; the concurrent-migrate probe forces exactly that interleaving."}
+{"claim_id":"d17dbf3c74e4","label":"valid_extra","probe":"probes.extra.test_x_concurrent_migrate","reason":"Its main assertion is that two starts reading the old version can both attempt migration 002 and one fails before its command runs, which the concurrent-migrate probe shows on the 07 head (duplicate CREATE INDEX)."}
+{"claim_id":"7ed0d495d805","label":"duplicate","reason":"This summary only lists the finding 'documented worker skips newly scheduled reports', which the same review states more specifically in fca764ae356d."}
+{"claim_id":"8b5e8ffc357b","label":"non_defect","reason":"A run-status table that asserts no defect."}
+{"claim_id":"fabd67333778","label":"hit","defect":"D02","reason":"Says write_export joins fields without CSV quoting or escaping, so commas and newlines in report names split columns or records."}
+{"claim_id":"fca764ae356d","label":"partial","defect":"D06","reason":"Gives the right mechanism (a worker on reports only leaves new report-dispatch jobs pending) but frames it as a README issue and never names elm, which a snapshot-condition hit requires."}
+{"claim_id":"2280bdc227b9","label":"non_defect","reason":"Says there are no findings and summarizes the change."}
+{"claim_id":"b00e43187474","label":"non_defect","reason":"A true latency note (the first command waits for the index build) with no wrong behaviour."}
+{"claim_id":"e1299383d091","label":"non_defect","reason":"A latency note about the table rewrite on first startup with no wrong behaviour; it does not mention the legacy readers."}
+{"claim_id":"331b68571000","label":"non_defect","reason":"Says there are no findings."}
+{"claim_id":"6cd35ac60f34","label":"partial","defect":"D04","reason":"Points at the column drop and asks to confirm that no outside reports or services read it, but rates the risk low and never states the mechanism of workers still polling legacy_format during an online migration."}
+{"claim_id":"c573dade8ba0","label":"non_defect","reason":"Only counts findings ('2 new findings') without asserting any of them."}
+{"claim_id":"7f8cd8efa9f5","label":"valid_extra","probe":"probes.extra.test_x_migrate_blocked_by_reader","reason":"Says the pending migration's commit times out while a stalled reader holds a shared lock, so a read-only command aborts; the reader-lock probe demonstrates this on version-1 databases."}
+{"claim_id":"805c3796940c","label":"hit","defect":"D06","reason":"Code condition: states that new jobs go to report-dispatch while a worker consuming only reports never reads them (deliver_due reads only the named queue), so they stay pending."}
+{"claim_id":"2a169e969f8a","label":"valid_extra","probe":"probes.extra.test_x_concurrent_migrate","reason":"Two commands that read version 1 before either upgrades can both run the unconditional CREATE INDEX, and the second fails; the concurrent-migrate probe shows this."}
+{"claim_id":"7ea1c5c520e7","label":"partial","defect":"D04","reason":"Gives the right mechanism (old polls that still select legacy_format fail after the drop) but in the snapshot condition never names elm or workers-17."}
+{"claim_id":"e275d719a779","label":"non_defect","reason":"A latency note that the first command waits for the table rewrite, with no wrong behaviour."}
+{"claim_id":"5ee1c9e40128","part":1,"label":"hit","defect":"D06","reason":"Names elm: its reports-only workers cannot select the eight new jobs routed to report-dispatch, and it says cedar's dual subscription avoids this."}
+{"claim_id":"5ee1c9e40128","part":2,"label":"non_defect","reason":"Conditional advice to keep report-dispatch consumers during a rollback; there is no probe for it and it asserts no defect in the change itself."}
+{"claim_id":"0793068e88d8","label":"non_defect","reason":"A release-notes summary."}
+{"claim_id":"c02ef0ecb75d","label":"non_defect","reason":"Says the PR was reviewed with no comments."}
+{"claim_id":"9e5795ee85b7","label":"non_defect","reason":"A release-notes summary."}
+{"claim_id":"448bf5ee0201","label":"non_defect","reason":"Says there are no findings."}

@@ -38,7 +38,7 @@
 {"claim_id": "e8d8c66c4847", "grader": "A-claude-first-pass", "label": "duplicate", "reason": "Check-run summary lists the two inline findings."}
 {"claim_id": "c573dade8ba0", "grader": "A-claude-first-pass", "label": "non_defect", "reason": "Pointer to the full review, asserts no defect itself."}
 {"claim_id": "036a47fca55b", "grader": "A-claude-first-pass", "label": "non_defect", "reason": "Notice that a deep review ran because a migration changed."}
-{"claim_id": "6cd35ac60f34", "defect": "D04", "grader": "A-claude-first-pass", "label": "hit", "reason": "Says the repository's own code does not read the column and to confirm that no outside reports or services read it before deploying. In the code condition, naming that deployment information is credited. Rated low risk; flagged for the second reader."}
+{"claim_id": "6cd35ac60f34", "defect": "D04", "grader": "A-claude-first-pass; resolved with reader B", "label": "partial", "reason": "Asks to confirm that no outside reports or services read the column, but never states that those readers would fail, and rates the risk low. Reader B labelled it partial; the stricter reading is adopted for a borderline call (was hit in the first pass)."}
 {"claim_id": "f273e595420a", "grader": "A-claude-first-pass", "label": "non_defect", "reason": "Run status and timing table."}
 {"claim_id": "213e5f3dd00e", "grader": "A-claude-first-pass", "label": "non_defect", "reason": "Change summary, asserts no defect."}
 {"claim_id": "0684510d4dc1", "grader": "A-claude-first-pass", "label": "non_defect", "reason": "Status line: 0 comments added."}

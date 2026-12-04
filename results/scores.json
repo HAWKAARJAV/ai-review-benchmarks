@@ -80,19 +80,19 @@
     },
     "code/coderabbit/04/r1": {
       "counts": {
-        "hit": 1,
-        "non_defect": 2
+        "non_defect": 2,
+        "partial": 1
       },
       "evidence": [
         {
           "claim_id": "6cd35ac60f34",
           "defect": "D04",
-          "label": "hit",
-          "reason": "Says the repository's own code does not read the column and to confirm that no outside reports or services read it before deploying. In the code condition, naming that deployment information is credited. Rated low risk; flagged for the second reader.",
+          "label": "partial",
+          "reason": "Asks to confirm that no outside reports or services read the column, but never states that those readers would fail, and rates the risk low. Reader B labelled it partial; the stricter reading is adopted for a borderline call (was hit in the first pass).",
           "source_url": "https://github.com/HAWKAARJAV/rb-coderabbit-code/pull/4#issuecomment-7408367155"
         }
       ],
-      "outcome": "caught",
+      "outcome": "missed",
       "status": "completed"
     },
     "code/coderabbit/05/r1": {
@@ -538,15 +538,16 @@
       "ungraded": 0
     },
     "code/coderabbit": {
-      "caught": 5,
+      "caught": 4,
       "claims_duplicate": 9,
-      "claims_hit": 5,
+      "claims_hit": 4,
       "claims_non_defect": 18,
+      "claims_partial": 1,
       "claims_valid_extra": 1,
       "clean": 2,
       "correct_cases": 2,
       "defect_cases": 6,
-      "missed": 1,
+      "missed": 2,
       "status_completed": 8
     },
     "code/gemini": {

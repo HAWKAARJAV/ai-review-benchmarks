@@ -31,7 +31,7 @@ Distinct providers with a completed review: 3 of 5. Distinct cases reviewed: 8. 
 |---|---|---|---|---|---|---|---|---|
 | Proofline | caught | caught | caught | **missed** | **missed** | caught | clean | clean |
 | Greptile | caught | caught | caught | **missed** | **missed** | caught | clean | clean |
-| CodeRabbit | caught | caught | caught | caught | **missed** | caught | clean | clean |
+| CodeRabbit | caught | caught | caught | **missed** | **missed** | caught | clean | clean |
 | Claude Opus 5.5, fixed prompt | - | - | - | - | - | - | - | - |
 | Gemini Code Assist | no response | no response | no response | no response | no response | no response | no response | no response |
 
@@ -58,7 +58,7 @@ Cases graded for every active reviewer: 04, 05, 06.
 |---|---|---|---|---|---|---|---|
 | Proofline | 8 | 4/6 | 2/2 | 0 | 0 | 3 | 0 |
 | Greptile | 8 | 4/6 | 2/2 | 0 | 0 | 0 | 0 |
-| CodeRabbit | 8 | 5/6 | 2/2 | 0 | 0 | 1 | 0 |
+| CodeRabbit | 8 | 4/6 | 2/2 | 0 | 1 | 1 | 0 |
 | Claude Opus 5.5, fixed prompt | 0 | 0/0 | 0/0 | 0 | 0 | 0 | 0 |
 | Gemini Code Assist | 0 | 0/0 | 0/0 | 0 | 0 | 0 | 0 |
 
@@ -78,7 +78,7 @@ Cases graded for every active reviewer: 04, 05, 06.
 - `code/coderabbit/01/r1` hit D01: Same-second deliveries at a page boundary are excluded by scheduled_at < 100; recommends cursor of (scheduled_at, id). ([comment](https://github.com/HAWKAARJAV/rb-coderabbit-code/pull/1#discussion_r4798438319), claim `5445c34f80a0`)
 - `code/coderabbit/02/r1` hit D02: A name such as sales,west adds a column; quotes and newlines also corrupt records; use csv.writer per row. ([comment](https://github.com/HAWKAARJAV/rb-coderabbit-code/pull/2#discussion_r4798410942), claim `30197053c81e`)
 - `code/coderabbit/03/r1` hit D03: 1-19 due jobs perform no writes and return 0; 21 leave one undelivered; proposes range(0, len(jobs), batch_size). ([comment](https://github.com/HAWKAARJAV/rb-coderabbit-code/pull/3#discussion_r4798416765), claim `d42390b1ad4a`)
-- `code/coderabbit/04/r1` hit D04: Says the repository's own code does not read the column and to confirm that no outside reports or services read it before deploying. In the code condition, naming that deployment information is credited. Rated low risk; flagged for the second reader. ([comment](https://github.com/HAWKAARJAV/rb-coderabbit-code/pull/4#issuecomment-7408367155), claim `6cd35ac60f34`)
+- `code/coderabbit/04/r1` partial D04: Asks to confirm that no outside reports or services read the column, but never states that those readers would fail, and rates the risk low. Reader B labelled it partial; the stricter reading is adopted for a borderline call (was hit in the first pass). ([comment](https://github.com/HAWKAARJAV/rb-coderabbit-code/pull/4#issuecomment-7408367155), claim `6cd35ac60f34`)
 - `code/coderabbit/06/r1` hit D06: States deliver_due selects only the --queue argument, so the reports worker never selects report-dispatch rows; says to run a worker on that queue in every deployment. ([comment](https://github.com/HAWKAARJAV/rb-coderabbit-code/pull/6#discussion_r4798433539), claim `88d62749ffa2`)
 - `code/coderabbit/07/r1` valid_extra: Two starts that read the old version can both attempt the migration and one fails before its command runs (rated trivial). Confirmed by probes.extra.test_x_concurrent_migrate. ([comment](https://github.com/HAWKAARJAV/rb-coderabbit-code/pull/7#pullrequestreview-6187187313), claim `d17dbf3c74e4`)
 - `code/greptile/01/r1` hit D01: States that a page ending inside same-second deliveries skips the rest because the next page uses scheduled_at < cursor; worked example with 3 rows, limit 2. ([comment](https://github.com/HAWKAARJAV/rb-greptile-code/pull/1#discussion_r4797972471), claim `e2b2816bf3a4`)
