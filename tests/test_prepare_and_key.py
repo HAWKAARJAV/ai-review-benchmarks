@@ -2,6 +2,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from unittest import mock
+
 from bench import config, prepare
 from bench.github import Runner
 from bench.ledger import Ledger
@@ -17,6 +19,22 @@ class PrepareTest(unittest.TestCase):
         pushed = [c[-1] for c in cmds if c[:2] == ["git", "push"]]
         self.assertEqual(pushed, [f"{KEY['base']['sha']}:refs/heads/main"] +
                          [f"{KEY['cases'][c]['sha']}:refs/heads/change/{c}" for c in ("04", "05", "06")])
+
+    def test_execute_fetches_pinned_commits_before_creating_the_repo(self):
+        order = []
+
+        class Recording:
+            execute = True
+
+            def run(self, cmd):
+                order.append(cmd[:3])
+                return ""
+        with mock.patch("bench.gitrefs.ensure_commits", lambda key: order.append("fetch")):
+            prepare.prepare_repo(KEY, "greptile", "snapshot", "me", Recording())
+        self.assertEqual(order[0], "fetch")
+        self.assertEqual(order[1], ["gh", "repo", "create"])
+        with mock.patch("bench.gitrefs.ensure_commits", side_effect=AssertionError("dry run must not fetch")):
+            prepare.prepare_repo(KEY, "greptile", "snapshot", "me", Runner(execute=False, echo=lambda *_: None))
 
     def test_dry_run_prints_and_records_nothing(self):
         ledger = Ledger(Path(tempfile.mkdtemp()) / "l.jsonl")
@@ -58,6 +76,21 @@ class PrepareTest(unittest.TestCase):
     def test_snapshot_only_reaches_snapshot_prs(self):
         self.assertNotIn("Deployment snapshot", prepare.pr_body("04", "code"))
         self.assertIn('"workers-17"', prepare.pr_body("04", "snapshot"))
+
+
+class CiSmokeCleanupTest(unittest.TestCase):
+    def test_failed_worktree_add_removes_the_scratch_directory(self):
+        from bench import verify_key
+        scratch = Path(tempfile.mkdtemp())
+
+        def fake_git(*args, **_):
+            if args[:2] == ("worktree", "add"):
+                raise RuntimeError("worktree add failed")
+        with mock.patch("bench.verify_key.tempfile.mkdtemp", return_value=str(scratch)), \
+                mock.patch("bench.gitrefs.git", fake_git):
+            with self.assertRaises(RuntimeError):
+                verify_key.ci_smoke("01")
+        self.assertFalse(scratch.exists())
 
 
 class AnswerKeyShapeTest(unittest.TestCase):

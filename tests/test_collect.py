@@ -17,7 +17,8 @@ class FakeGh:
     """Answers `gh api` calls from canned payloads and counts them."""
     execute = True
 
-    def __init__(self, inlines=(), head="h" * 40, body=None, edits=(), check_runs=()):
+    def __init__(self, inlines=(), head="h" * 40, body=None, edits=(), check_runs=(), edits_payload=None):
+        self.edits_payload = edits_payload
         self.calls = []
         pr = f.pr(head)
         pr["body"] = body
@@ -28,6 +29,8 @@ class FakeGh:
     def run(self, cmd):
         self.calls.append(cmd)
         if cmd[:3] == ["gh", "api", "graphql"]:
+            if self.edits_payload is not None:
+                return json.dumps(self.edits_payload)
             return json.dumps({"data": {"repository": {"pullRequest": {"userContentEdits": {"nodes": self.edits}}}}})
         path = cmd[-1].split("o/r/", 1)[1]
         data = self.payloads[path]
@@ -83,6 +86,13 @@ class CollectTest(unittest.TestCase):
         gh = FakeGh(body=posted, edits=[{"editedAt": "2026-12-05T10:00:01Z", "editor": {"login": f.OWNER}}])
         collect.collect(self.ledger, gh, at=AFTER, echo=lambda *_: None)
         self.assertEqual(self.ledger.attempts()["code/p/01/r1"]["status"], "no_response")
+
+    def test_null_edit_history_is_treated_as_no_edits(self):
+        for connection in (None, {"nodes": None}):
+            payload = {"data": {"repository": {"pullRequest": {"userContentEdits": connection}}}}
+            gh = FakeGh([f.inline(1, "x", "2026-12-05T10:05:00Z")], edits_payload=payload)
+            collect.collect(self.ledger, gh, at=AFTER, echo=lambda *_: None, force=True)
+            self.assertEqual(self.ledger.attempts()["code/p/01/r1"]["status"], "completed")
 
     def test_check_run_output_is_captured(self):
         run = {"id": 9, "app": {"slug": "reviewer-app"}, "started_at": "2026-12-05T10:01:00Z",

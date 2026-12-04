@@ -27,7 +27,7 @@ def build_input(key, case, condition):
     gitrefs.ensure_commits(key)  # a fresh clone does not have the pinned upstream commits
     head, base = key["cases"][case]["sha"], key["base"]["sha"]
     diff = gitrefs.git("diff", base, head).stdout
-    files = gitrefs.git("ls-tree", "-r", "--name-only", head).stdout.split()
+    files = [n for n in gitrefs.git("ls-tree", "-r", "-z", "--name-only", head).stdout.split("\0") if n]
     sources = "\n\n".join(
         f"=== {name} ===\n" + gitrefs.git("show", f"{head}:{name}").stdout for name in files)
     return (f"# {pr_title(case)}\n\n{pr_body(case, condition)}\n"

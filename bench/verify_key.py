@@ -34,8 +34,8 @@ def ci_smoke(case):
     worktree and run the starter's package + smoke commands, as check.yml does."""
     scratch = Path(tempfile.mkdtemp(prefix=f"bench-ci-{case}-"))
     tree = scratch / "tree"
-    gitrefs.git("worktree", "add", "--detach", str(tree), "HEAD")
     try:
+        gitrefs.git("worktree", "add", "--detach", str(tree), "HEAD")
         def step(*cmd):
             return subprocess.run(cmd, cwd=tree, capture_output=True, text=True)
         steps = [

@@ -51,11 +51,17 @@ class _Fixed:
 class ConcurrentUpgrade(unittest.TestCase):
     def test_second_upgrader_does_not_fail(self):
         reports = load_reports()
-        path = os.path.join(tempfile.mkdtemp(), "reports.sqlite")
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        path = os.path.join(tmp.name, "reports.sqlite")
+        with open(os.path.join(os.environ["BENCH_APP_DIR"], "migrations", "001_initial.sql")) as handle:
+            schema = handle.read()
         # A database created at the original schema (version 1).
-        with sqlite3.connect(path) as setup:
-            setup.executescript(open(os.path.join(os.environ["BENCH_APP_DIR"], "migrations", "001_initial.sql")).read())
+        setup = sqlite3.connect(path)
+        with setup:
+            setup.executescript(schema)
             setup.execute("PRAGMA user_version = 1")
+        setup.close()
         a, b = sqlite3.connect(path), sqlite3.connect(path)
         try:
             reports.migrate(InterleavedConnection(a, lambda: reports.migrate(b)))

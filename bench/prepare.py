@@ -14,6 +14,7 @@ Without --execute every command is printed and nothing runs.
 import tempfile
 from pathlib import Path
 
+from bench import gitrefs
 from bench.config import CONDITIONS, ROOT, run_repo_name
 from bench.ledger import attempt_id
 
@@ -49,6 +50,10 @@ def repo_commands(key, provider, condition, owner):
 
 def prepare_repo(key, provider, condition, owner, runner):
     _, cmds = repo_commands(key, provider, condition, owner)
+    if runner.execute:
+        # A fresh clone lacks the pinned upstream commits; fetch them before the
+        # repository exists, so a failed fetch cannot leave it half pushed.
+        gitrefs.ensure_commits(key)
     for cmd in cmds:
         runner.run(cmd)
 

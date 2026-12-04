@@ -4,25 +4,25 @@
       "name": "Proofline",
       "kind": "github_app",
       "install": "https://proofline.sh/install/",
-      "plan": "hosted review credit (record the plan shown at install)",
+      "plan": "hosted review (plan name not recorded)",
       "trigger": "PR opened",
-      "controls": "TODO at install: record repository access scope and any learning/indexing settings"
+      "controls": "Repository access: 'Only select repositories', rb-proofline-code and rb-proofline-snapshot (set by the operator; not checked from the installation page). Added to this harness repository only after every Proofline benchmark attempt was terminal. Learning, memory and indexing settings: not verified."
     },
     "greptile": {
       "name": "Greptile",
       "kind": "github_app",
       "install": "https://www.greptile.com/pricing",
-      "plan": "Starter free credits (verify private-repo coverage before use)",
+      "plan": "free credits (plan name not recorded)",
       "trigger": "PR opened",
-      "controls": "TODO at install"
+      "controls": "Repository access: 'Only select repositories'. Greptile's repository list showed only rb-greptile-code (checked 2026-12-04); rb-greptile-snapshot was added to the app and enabled in Greptile on 2026-12-04 before its second retry. 'Auto-enable new repos' was off. Memory and learning settings: not verified."
     },
     "coderabbit": {
       "name": "CodeRabbit",
       "kind": "github_app",
       "install": "https://www.coderabbit.ai/pricing",
-      "plan": "trial (verify private-repo coverage and auto-billing before use)",
+      "plan": "trial: 10 included reviews per hour; the 11th used usage-based billing ($0.25, waived)",
       "trigger": "PR opened",
-      "controls": "TODO at install"
+      "controls": "Repository access: 'Only select repositories' (set by the operator; not checked from the installation page). Learnings and knowledge-base settings: not verified."
     },
     "claude-baseline": {
       "name": "Claude Opus 5.5, fixed prompt",
@@ -35,9 +35,9 @@
       "name": "Gemini Code Assist",
       "kind": "github_app",
       "install": "https://github.com/apps/gemini-code-assist",
-      "plan": "consumer GitHub app (verify it is free for a personal account before use)",
+      "plan": "none in effect (Google Cloud setup not completed)",
       "trigger": "PR opened",
-      "controls": "TODO at install"
+      "controls": "Repository access: 'Only select repositories', rb-gemini-code and rb-gemini-snapshot (checked on the installation page 2026-12-04). The app page says it needs Google Cloud setup, which was not completed; no review was produced."
     }
   }
 }

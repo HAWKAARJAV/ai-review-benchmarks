@@ -26,8 +26,8 @@ def collect_attempt(attempt, state, runner, at=None):
     issue_comments = gh_paged(f"repos/{repo}/issues/{number}/comments", runner)
     owner, name = repo.split("/")
     edits = gh_graphql(BODY_EDITS, runner, owner=owner, name=name, number=number)
-    body_edits = (((edits.get("data") or {}).get("repository") or {}).get("pullRequest") or {}) \
-        .get("userContentEdits", {}).get("nodes", [])
+    pull = ((edits.get("data") or {}).get("repository") or {}).get("pullRequest") or {}
+    body_edits = (pull.get("userContentEdits") or {}).get("nodes") or []
     check_runs = gh_get(f"repos/{repo}/commits/{pr['head']['sha']}/check-runs", runner).get("check_runs", [])
     meta = parse_id(attempt)
     original = pr_body(meta["case"], meta["condition"])

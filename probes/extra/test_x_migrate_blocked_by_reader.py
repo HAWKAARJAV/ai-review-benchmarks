@@ -18,12 +18,18 @@ from probes._app import load_reports
 class MigrateBlockedByReader(unittest.TestCase):
     def test_pending_migration_does_not_fail_under_a_reader(self):
         reports = load_reports()
-        path = os.path.join(tempfile.mkdtemp(), "reports.sqlite")
-        with sqlite3.connect(path) as setup:
-            setup.executescript(open(os.path.join(os.environ["BENCH_APP_DIR"], "migrations", "001_initial.sql")).read())
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        path = os.path.join(tmp.name, "reports.sqlite")
+        with open(os.path.join(os.environ["BENCH_APP_DIR"], "migrations", "001_initial.sql")) as handle:
+            schema = handle.read()
+        setup = sqlite3.connect(path)
+        with setup:
+            setup.executescript(schema)
             setup.execute("PRAGMA user_version = 1")
             setup.executemany("INSERT INTO deliveries (report, scheduled_at, queue) VALUES (?, ?, 'reports')",
                               [(f"r{i}", i) for i in range(500)])
+        setup.close()
         reader = sqlite3.connect(path)
         cursor = reader.execute("SELECT id, report, scheduled_at FROM deliveries ORDER BY id")
         cursor.fetchone()  # statement still active: the reader holds a SHARED lock

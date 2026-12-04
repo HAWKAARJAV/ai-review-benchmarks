@@ -44,6 +44,20 @@ class BaselineTest(unittest.TestCase):
             self.assertNotIn("answer_key", text)
             self.assertNotIn("aws/deploy.py", text)  # app-only, like the run repositories
 
+    def test_file_names_with_spaces_stay_whole(self):
+        shown = []
+
+        def fake_git(*args, **_):
+            if args[0] == "ls-tree":
+                self.assertIn("-z", args)
+                return SimpleNamespace(stdout="docs/release notes.md\0reports.py\0")
+            if args[0] == "show":
+                shown.append(args[1].split(":", 1)[1])
+            return SimpleNamespace(stdout="")
+        with mock.patch("bench.gitrefs.ensure_commits"), mock.patch("bench.gitrefs.git", fake_git):
+            baseline_claude.build_input(KEY, "01", "code")
+        self.assertEqual(shown, ["docs/release notes.md", "reports.py"])
+
     def test_review_is_stored_and_resumable(self):
         client = SimpleNamespace(messages=FakeMessages("reports.py:45 skips tied rows"))
         baseline_claude.run(KEY, self.ledger, "code", ["01"], client=client, echo=lambda *_: None)

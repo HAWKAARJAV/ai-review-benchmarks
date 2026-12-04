@@ -76,8 +76,8 @@ def validate_labels(labels, claims_by_id, key, root=ROOT):
         if label in ("hit", "partial") and row.get("defect") not in defect_ids:
             problems.append(f"{where}: {label} must name a defect of case {case}: {sorted(defect_ids)}")
         if label == "valid_extra":
-            probe = row.get("probe", "")
-            module = root / (probe.replace(".", "/") + ".py")
-            if not probe.startswith("probes.extra.") or not module.exists():
+            probe = row.get("probe")
+            module = root / (probe.replace(".", "/") + ".py") if isinstance(probe, str) else None
+            if module is None or not probe.startswith("probes.extra.") or not module.exists():
                 problems.append(f"{where}: valid_extra needs an existing probe under probes/extra/, got {probe!r}")
     return problems

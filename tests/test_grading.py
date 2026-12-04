@@ -80,6 +80,8 @@ class ValidateTest(unittest.TestCase):
         self.assertEqual(self.problems(ok, root=root), [])
         self.assertTrue(self.problems({**ok, "probe": "probes.extra.test_missing"}, root=root))
         self.assertTrue(self.problems({**ok, "probe": "probes.test_d01_history_ties"}, root=root))
+        for bad in (None, 5, ["probes.extra.test_x"]):  # reported as invalid, never a crash
+            self.assertTrue(self.problems({**ok, "probe": bad}, root=root))
 
 
 if __name__ == "__main__":
