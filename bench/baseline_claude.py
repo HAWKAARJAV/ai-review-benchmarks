@@ -24,6 +24,7 @@ PROMPT = (ROOT / "bench" / "prompts" / "baseline.md").read_text()
 
 
 def build_input(key, case, condition):
+    gitrefs.ensure_commits(key)  # a fresh clone does not have the pinned upstream commits
     head, base = key["cases"][case]["sha"], key["base"]["sha"]
     diff = gitrefs.git("diff", base, head).stdout
     files = gitrefs.git("ls-tree", "-r", "--name-only", head).stdout.split()
