@@ -53,15 +53,25 @@ def prepare_repo(key, provider, condition, owner, runner):
         runner.run(cmd)
 
 
-def open_prs(key, provider, condition, owner, runner, ledger, repeat=1):
+def open_prs(key, provider, condition, owner, runner, ledger, repeat=1, retry=False):
+    """Open one PR per case. With retry=True, an attempt recorded as `error`
+    gets its old PR closed (without a comment) and a fresh PR from the same
+    branch; the ledger keeps the failed try and links it with `retry_of`."""
     repo = f"{owner}/{run_repo_name(provider, condition)}"
     attempts = ledger.attempts()
     opened = []
     for case in CONDITIONS[condition]:
         attempt = attempt_id(condition, provider, case, repeat)
-        if attempt in attempts:
-            # Resume safely: never open a second PR for an attempt that exists.
-            continue
+        previous = attempts.get(attempt)
+        retry_of = None
+        if previous:
+            # Resume safely: never open a second PR for an attempt that exists,
+            # unless it failed and a retry was asked for.
+            if not (retry and previous.get("status") == "error"):
+                continue
+            if previous.get("pr_number"):
+                runner.run(["gh", "pr", "close", str(previous["pr_number"]), "-R", repo])
+            retry_of = previous.get("pr_url")
         with tempfile.NamedTemporaryFile("w", suffix=".md", delete=False) as handle:
             handle.write(pr_body(case, condition))
             body_file = handle.name
@@ -75,6 +85,6 @@ def open_prs(key, provider, condition, owner, runner, ledger, repeat=1):
             ledger.record(attempt, status="requested", repo=repo, pr_url=url,
                           pr_number=int(url.rstrip("/").split("/")[-1]),
                           base_sha=key["base"]["sha"], head_sha=key["cases"][case]["sha"],
-                          trigger="pr_opened")
+                          trigger="pr_opened", retry_of=retry_of)
         opened.append(attempt)
     return opened

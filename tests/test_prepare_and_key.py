@@ -32,6 +32,29 @@ class PrepareTest(unittest.TestCase):
         runner = Runner(execute=False, echo=lambda *_: None)
         self.assertNotIn("code/greptile/01/r1", prepare.open_prs(KEY, "greptile", "code", "me", runner, ledger))
 
+    def test_retry_reopens_only_failed_attempts_and_links_the_old_pr(self):
+        ledger = Ledger(Path(tempfile.mkdtemp()) / "l.jsonl")
+        ledger.record("snapshot/gemini/04/r1", status="requested", pr_number=1, pr_url="https://x/pull/1")
+        ledger.record("snapshot/gemini/04/r1", status="error", note="no response, setup incomplete")
+        ledger.record("snapshot/gemini/05/r1", status="completed", pr_number=2)
+        ledger.record("snapshot/gemini/06/r1", status="requested", pr_number=3)
+
+        class Fake(Runner):
+            def run(self, cmd, input_text=None):
+                self.log.append(cmd)
+                return "https://github.com/me/rb-gemini-snapshot/pull/4\n" if cmd[:3] == ["gh", "pr", "create"] else ""
+
+        runner = Fake(execute=True)
+        opened = prepare.open_prs(KEY, "gemini", "snapshot", "me", runner, ledger, retry=True)
+        self.assertEqual(opened, ["snapshot/gemini/04/r1"])
+        self.assertEqual(runner.log[0], ["gh", "pr", "close", "1", "-R", "me/rb-gemini-snapshot"])
+        state = ledger.attempts()["snapshot/gemini/04/r1"]
+        self.assertEqual((state["status"], state["pr_number"], state["retry_of"]),
+                         ("requested", 4, "https://x/pull/1"))
+        self.assertEqual([h["status"] for h in state["history"]], ["requested", "error", "requested"])
+        # Without --retry nothing is reopened.
+        self.assertEqual(prepare.open_prs(KEY, "gemini", "snapshot", "me", Fake(execute=True), ledger), [])
+
     def test_snapshot_only_reaches_snapshot_prs(self):
         self.assertNotIn("Deployment snapshot", prepare.pr_body("04", "code"))
         self.assertIn('"workers-17"', prepare.pr_body("04", "snapshot"))

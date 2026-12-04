@@ -34,7 +34,7 @@ def cmd_prepare_repo(args):
 
 def cmd_open_prs(args):
     opened = prepare.open_prs(config.load_key(), args.provider, args.condition, args.owner,
-                              Runner(args.execute), Ledger(config.LEDGER_PATH), args.repeat)
+                              Runner(args.execute), Ledger(config.LEDGER_PATH), args.repeat, args.retry)
     print(f"{len(opened)} PR(s) {'opened' if args.execute else 'planned (dry run)'}")
     return 0
 
@@ -132,6 +132,8 @@ def main(argv=None):
         p.add_argument("--execute", action="store_true", help="run the commands instead of printing them")
         if name == "open-prs":
             p.add_argument("--repeat", type=int, default=1)
+            p.add_argument("--retry", action="store_true",
+                           help="close and reopen attempts recorded as error")
         p.set_defaults(func=func)
 
     p = sub.add_parser("collect", help="fetch first responses for requested attempts")
