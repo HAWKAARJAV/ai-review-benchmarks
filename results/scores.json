@@ -147,28 +147,28 @@
       "status": "completed"
     },
     "code/gemini/01/r1": {
-      "status": "requested"
+      "status": "no_response"
     },
     "code/gemini/02/r1": {
-      "status": "requested"
+      "status": "no_response"
     },
     "code/gemini/03/r1": {
-      "status": "requested"
+      "status": "no_response"
     },
     "code/gemini/04/r1": {
-      "status": "requested"
+      "status": "no_response"
     },
     "code/gemini/05/r1": {
-      "status": "requested"
+      "status": "no_response"
     },
     "code/gemini/06/r1": {
-      "status": "requested"
+      "status": "no_response"
     },
     "code/gemini/07/r1": {
-      "status": "requested"
+      "status": "no_response"
     },
     "code/gemini/08/r1": {
-      "status": "requested"
+      "status": "no_response"
     },
     "code/greptile/01/r1": {
       "counts": {
@@ -469,22 +469,22 @@
       "status": "completed"
     },
     "snapshot/gemini/04/r1": {
-      "status": "requested"
+      "status": "no_response"
     },
     "snapshot/gemini/05/r1": {
-      "status": "requested"
+      "status": "no_response"
     },
     "snapshot/gemini/06/r1": {
-      "status": "requested"
+      "status": "no_response"
     },
     "snapshot/greptile/04/r1": {
-      "status": "requested"
+      "status": "no_response"
     },
     "snapshot/greptile/05/r1": {
-      "status": "requested"
+      "status": "no_response"
     },
     "snapshot/greptile/06/r1": {
-      "status": "requested"
+      "status": "no_response"
     },
     "snapshot/proofline/04/r1": {
       "counts": {
@@ -550,7 +550,7 @@
       "status_completed": 8
     },
     "code/gemini": {
-      "status_requested": 8,
+      "status_no_response": 8,
       "ungraded": 0
     },
     "code/greptile": {
@@ -599,11 +599,11 @@
       "status_completed": 3
     },
     "snapshot/gemini": {
-      "status_requested": 3,
+      "status_no_response": 3,
       "ungraded": 0
     },
     "snapshot/greptile": {
-      "status_requested": 3,
+      "status_no_response": 3,
       "ungraded": 0
     },
     "snapshot/proofline": {

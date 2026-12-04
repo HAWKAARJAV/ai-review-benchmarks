@@ -33,7 +33,7 @@ Distinct providers with a completed review: 3 of 5. Distinct cases reviewed: 8. 
 | Greptile | caught | caught | caught | **missed** | **missed** | caught | clean | clean |
 | CodeRabbit | caught | caught | caught | caught | **missed** | caught | clean | clean |
 | Claude Opus 5.5, fixed prompt | - | - | - | - | - | - | - | - |
-| Gemini Code Assist | waiting | waiting | waiting | waiting | waiting | waiting | waiting | waiting |
+| Gemini Code Assist | no response | no response | no response | no response | no response | no response | no response | no response |
 
 Cases graded for every active reviewer: 01, 02, 03, 04, 05, 06, 07, 08.
 
@@ -42,10 +42,10 @@ Cases graded for every active reviewer: 01, 02, 03, 04, 05, 06, 07, 08.
 | reviewer | 04 | 05 | 06 |
 |---|---|---|---|
 | Proofline | **missed** | **missed** | **missed** |
-| Greptile | waiting | waiting | waiting |
+| Greptile | no response | no response | no response |
 | CodeRabbit | caught | caught | caught |
 | Claude Opus 5.5, fixed prompt | - | - | - |
-| Gemini Code Assist | waiting | waiting | waiting |
+| Gemini Code Assist | no response | no response | no response |
 
 Cases graded for every active reviewer: 04, 05, 06.
 
