@@ -32,6 +32,13 @@ class WindowTest(unittest.TestCase):
         self.assertTrue(review.window_closed(raw, datetime(2026, 12, 5, 11, 0, tzinfo=timezone.utc), 60))
 
 
+class AddedTextTest(unittest.TestCase):
+    def test_only_the_appended_part_is_kept(self):
+        self.assertEqual(review.added_text("Body.\n", "Body.\n\n<h2>Score</h2>"), "<h2>Score</h2>")
+        self.assertEqual(review.added_text("Body.", "Body."), "")
+        self.assertEqual(review.added_text("Body.", "Rewritten by bot"), "Rewritten by bot")
+
+
 class ClaimsTest(unittest.TestCase):
     def test_each_non_empty_item_is_one_claim_with_a_stable_id(self):
         raw = normalized(

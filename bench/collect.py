@@ -8,8 +8,13 @@ from datetime import datetime, timezone
 
 from bench import review
 from bench.config import ROOT
-from bench.github import gh_get, gh_paged
-from bench.ledger import TERMINAL, now
+from bench.github import gh_get, gh_graphql, gh_paged
+from bench.ledger import TERMINAL, now, parse_id
+from bench.prepare import pr_body
+
+BODY_EDITS = """query($owner: String!, $name: String!, $number: Int!) {
+  repository(owner: $owner, name: $name) { pullRequest(number: $number) {
+    userContentEdits(first: 50) { nodes { editedAt editor { login } } } } } }"""
 
 
 def collect_attempt(attempt, state, runner, at=None):
@@ -19,10 +24,19 @@ def collect_attempt(attempt, state, runner, at=None):
     reviews = gh_paged(f"repos/{repo}/pulls/{number}/reviews", runner)
     review_comments = gh_paged(f"repos/{repo}/pulls/{number}/comments", runner)
     issue_comments = gh_paged(f"repos/{repo}/issues/{number}/comments", runner)
-    normalized = review.normalize_github(pr, reviews, review_comments, issue_comments)
+    owner, name = repo.split("/")
+    edits = gh_graphql(BODY_EDITS, runner, owner=owner, name=name, number=number)
+    body_edits = (((edits.get("data") or {}).get("repository") or {}).get("pullRequest") or {}) \
+        .get("userContentEdits", {}).get("nodes", [])
+    check_runs = gh_get(f"repos/{repo}/commits/{pr['head']['sha']}/check-runs", runner).get("check_runs", [])
+    meta = parse_id(attempt)
+    original = pr_body(meta["case"], meta["condition"])
+    normalized = review.normalize_github(pr, reviews, review_comments, issue_comments,
+                                         body_edits, check_runs, original)
     payload = {"attempt": attempt, "source": "github", "collected_at": now(), **normalized,
                "github_raw": {"pr": pr, "reviews": reviews, "review_comments": review_comments,
-                              "issue_comments": issue_comments}}
+                              "issue_comments": issue_comments, "body_edits": body_edits,
+                              "check_runs": check_runs, "posted_body": original}}
     if normalized["pr"]["head_sha"] != state["head_sha"]:
         status = "invalid"
     elif review.in_window(normalized):

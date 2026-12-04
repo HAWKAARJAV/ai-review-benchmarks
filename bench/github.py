@@ -34,3 +34,11 @@ def gh_paged(path, runner):
 def gh_get(path, runner):
     out = runner.run(["gh", "api", path])
     return json.loads(out) if out else {}
+
+
+def gh_graphql(query, runner, **variables):
+    cmd = ["gh", "api", "graphql", "-f", f"query={query}"]
+    for key, value in variables.items():
+        cmd += ["-F" if isinstance(value, int) else "-f", f"{key}={value}"]
+    out = runner.run(cmd)
+    return json.loads(out) if out else {}

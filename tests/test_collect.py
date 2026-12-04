@@ -17,13 +17,18 @@ class FakeGh:
     """Answers `gh api` calls from canned payloads and counts them."""
     execute = True
 
-    def __init__(self, inlines=(), head="h" * 40):
+    def __init__(self, inlines=(), head="h" * 40, body=None, edits=(), check_runs=()):
         self.calls = []
-        self.payloads = {"pulls/1": f.pr(head), "pulls/1/reviews": [], "pulls/1/comments": list(inlines),
-                         "issues/1/comments": []}
+        pr = f.pr(head)
+        pr["body"] = body
+        self.edits = list(edits)
+        self.payloads = {"pulls/1": pr, "pulls/1/reviews": [], "pulls/1/comments": list(inlines),
+                         "issues/1/comments": [], f"commits/{head}/check-runs": {"check_runs": list(check_runs)}}
 
     def run(self, cmd):
         self.calls.append(cmd)
+        if cmd[:3] == ["gh", "api", "graphql"]:
+            return json.dumps({"data": {"repository": {"pullRequest": {"userContentEdits": {"nodes": self.edits}}}}})
         path = cmd[-1].split("o/r/", 1)[1]
         data = self.payloads[path]
         return json.dumps([data] if "--slurp" in cmd else data)
@@ -59,6 +64,34 @@ class CollectTest(unittest.TestCase):
     def test_wrong_head_is_invalid(self):
         collect.collect(self.ledger, FakeGh([], head="z" * 40), at=AFTER, echo=lambda *_: None)
         self.assertEqual(self.ledger.attempts()["code/p/01/r1"]["status"], "invalid")
+
+    def test_reviewer_text_added_to_the_pr_description_is_captured(self):
+        posted = __import__("bench.prepare", fromlist=["pr_body"]).pr_body("01", "code")
+        edits = [{"editedAt": "2026-12-05T10:00:01Z", "editor": {"login": f.OWNER}},
+                 {"editedAt": "2026-12-05T10:02:00Z", "editor": {"login": "reviewer-app"}}]
+        gh = FakeGh(body=posted + "\n<!-- summary -->\nConfidence 2/5: ties are skipped", edits=edits)
+        collect.collect(self.ledger, gh, at=AFTER, echo=lambda *_: None)
+        state = self.ledger.attempts()["code/p/01/r1"]
+        self.assertEqual(state["status"], "completed")
+        raw = json.loads((self.root / state["raw"]).read_text())
+        item = [i for i in raw["items"] if i["kind"] == "pr_body_edit"][0]
+        self.assertEqual(item["author"], "reviewer-app")
+        self.assertEqual(item["body"], "<!-- summary -->\nConfidence 2/5: ties are skipped")
+
+    def test_owner_only_edits_and_unchanged_bodies_are_not_claims(self):
+        posted = __import__("bench.prepare", fromlist=["pr_body"]).pr_body("01", "code")
+        gh = FakeGh(body=posted, edits=[{"editedAt": "2026-12-05T10:00:01Z", "editor": {"login": f.OWNER}}])
+        collect.collect(self.ledger, gh, at=AFTER, echo=lambda *_: None)
+        self.assertEqual(self.ledger.attempts()["code/p/01/r1"]["status"], "no_response")
+
+    def test_check_run_output_is_captured(self):
+        run = {"id": 9, "app": {"slug": "reviewer-app"}, "started_at": "2026-12-05T10:01:00Z",
+               "completed_at": "2026-12-05T10:03:00Z", "html_url": "u",
+               "output": {"title": "Review", "summary": "1 issue", "text": None}}
+        collect.collect(self.ledger, FakeGh(check_runs=[run]), at=AFTER, echo=lambda *_: None)
+        state = self.ledger.attempts()["code/p/01/r1"]
+        raw = json.loads((self.root / state["raw"]).read_text())
+        self.assertEqual([(i["kind"], i["body"]) for i in raw["items"]], [("check_run", "Review\n\n1 issue")])
 
     def test_rerun_skips_terminal_attempts(self):
         gh = FakeGh([f.inline(1, "x", "2026-12-05T10:05:00Z")])

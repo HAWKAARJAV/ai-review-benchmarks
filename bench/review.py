@@ -25,8 +25,34 @@ def claims_path(attempt):
     return RUNS / attempt / "claims.jsonl"
 
 
-def normalize_github(pr, reviews, review_comments, issue_comments):
+def added_text(original, final):
+    """The part of the PR description a reviewer added to what we posted."""
+    original, final = (original or "").strip(), (final or "").strip()
+    return final[len(original):].strip() if final.startswith(original) else final
+
+
+def normalize_github(pr, reviews, review_comments, issue_comments,
+                     body_edits=(), check_runs=(), original_body=None):
     items = []
+    # Some reviewers (e.g. Greptile) write their summary into the PR description.
+    # GitHub keeps who edited it; anything added by someone other than the owner counts.
+    edits = sorted((e for e in body_edits if e.get("editor")), key=lambda e: e["editedAt"])
+    owner = pr["base"]["repo"]["owner"]["login"]
+    reviewer_edits = [e for e in edits if e["editor"]["login"] != owner]
+    if reviewer_edits and original_body is not None:
+        text = added_text(original_body, pr.get("body"))
+        if text:
+            items.append({"kind": "pr_body_edit", "id": f"body-{pr.get('number')}",
+                          "author": reviewer_edits[-1]["editor"]["login"], "author_type": "Bot",
+                          "created_at": reviewer_edits[0]["editedAt"], "updated_at": reviewer_edits[-1]["editedAt"],
+                          "body": text, "path": None, "line": None, "url": pr["html_url"]})
+    for run in check_runs:
+        output = run.get("output") or {}
+        text = "\n\n".join(t for t in (output.get("title"), output.get("summary"), output.get("text")) if t)
+        items.append({"kind": "check_run", "id": run["id"], "author": (run.get("app") or {}).get("slug", "?"),
+                      "author_type": "App", "created_at": run.get("completed_at") or run.get("started_at"),
+                      "updated_at": run.get("completed_at"), "body": text, "path": None, "line": None,
+                      "url": run.get("html_url")})
     for r in reviews:
         items.append({"kind": "review", "id": r["id"], "author": r["user"]["login"],
                       "author_type": r["user"].get("type"), "created_at": r.get("submitted_at"),
