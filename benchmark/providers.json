@@ -1,0 +1,35 @@
+{
+  "providers": {
+    "proofline": {
+      "name": "Proofline",
+      "kind": "github_app",
+      "install": "https://proofline.sh/install/",
+      "plan": "hosted review credit (record the plan shown at install)",
+      "trigger": "PR opened",
+      "controls": "TODO at install: record repository access scope and any learning/indexing settings"
+    },
+    "greptile": {
+      "name": "Greptile",
+      "kind": "github_app",
+      "install": "https://www.greptile.com/pricing",
+      "plan": "Starter free credits (verify private-repo coverage before use)",
+      "trigger": "PR opened",
+      "controls": "TODO at install"
+    },
+    "coderabbit": {
+      "name": "CodeRabbit",
+      "kind": "github_app",
+      "install": "https://www.coderabbit.ai/pricing",
+      "plan": "trial (verify private-repo coverage and auto-billing before use)",
+      "trigger": "PR opened",
+      "controls": "TODO at install"
+    },
+    "claude-baseline": {
+      "name": "Claude Opus 5.5, fixed prompt",
+      "kind": "api",
+      "plan": "pay per token; model claude-opus-5-5, effort high, no fallbacks",
+      "trigger": "python3 -m bench baseline",
+      "controls": "No memory, no repository access beyond the input in bench/baseline_claude.py"
+    }
+  }
+}
