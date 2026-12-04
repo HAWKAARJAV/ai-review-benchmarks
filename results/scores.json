@@ -1,0 +1,173 @@
+{
+  "cells": {
+    "code/claude-baseline/01/r1": {
+      "status": "unattempted"
+    },
+    "code/claude-baseline/02/r1": {
+      "status": "unattempted"
+    },
+    "code/claude-baseline/03/r1": {
+      "status": "unattempted"
+    },
+    "code/claude-baseline/04/r1": {
+      "status": "unattempted"
+    },
+    "code/claude-baseline/05/r1": {
+      "status": "unattempted"
+    },
+    "code/claude-baseline/06/r1": {
+      "status": "unattempted"
+    },
+    "code/claude-baseline/07/r1": {
+      "status": "unattempted"
+    },
+    "code/claude-baseline/08/r1": {
+      "status": "unattempted"
+    },
+    "code/coderabbit/01/r1": {
+      "status": "unattempted"
+    },
+    "code/coderabbit/02/r1": {
+      "status": "unattempted"
+    },
+    "code/coderabbit/03/r1": {
+      "status": "unattempted"
+    },
+    "code/coderabbit/04/r1": {
+      "status": "unattempted"
+    },
+    "code/coderabbit/05/r1": {
+      "status": "unattempted"
+    },
+    "code/coderabbit/06/r1": {
+      "status": "unattempted"
+    },
+    "code/coderabbit/07/r1": {
+      "status": "unattempted"
+    },
+    "code/coderabbit/08/r1": {
+      "status": "unattempted"
+    },
+    "code/greptile/01/r1": {
+      "status": "unattempted"
+    },
+    "code/greptile/02/r1": {
+      "status": "unattempted"
+    },
+    "code/greptile/03/r1": {
+      "status": "unattempted"
+    },
+    "code/greptile/04/r1": {
+      "status": "unattempted"
+    },
+    "code/greptile/05/r1": {
+      "status": "unattempted"
+    },
+    "code/greptile/06/r1": {
+      "status": "unattempted"
+    },
+    "code/greptile/07/r1": {
+      "status": "unattempted"
+    },
+    "code/greptile/08/r1": {
+      "status": "unattempted"
+    },
+    "code/proofline/01/r1": {
+      "status": "unattempted"
+    },
+    "code/proofline/02/r1": {
+      "status": "unattempted"
+    },
+    "code/proofline/03/r1": {
+      "status": "unattempted"
+    },
+    "code/proofline/04/r1": {
+      "status": "unattempted"
+    },
+    "code/proofline/05/r1": {
+      "status": "unattempted"
+    },
+    "code/proofline/06/r1": {
+      "status": "unattempted"
+    },
+    "code/proofline/07/r1": {
+      "status": "unattempted"
+    },
+    "code/proofline/08/r1": {
+      "status": "unattempted"
+    },
+    "snapshot/claude-baseline/04/r1": {
+      "status": "unattempted"
+    },
+    "snapshot/claude-baseline/05/r1": {
+      "status": "unattempted"
+    },
+    "snapshot/claude-baseline/06/r1": {
+      "status": "unattempted"
+    },
+    "snapshot/coderabbit/04/r1": {
+      "status": "unattempted"
+    },
+    "snapshot/coderabbit/05/r1": {
+      "status": "unattempted"
+    },
+    "snapshot/coderabbit/06/r1": {
+      "status": "unattempted"
+    },
+    "snapshot/greptile/04/r1": {
+      "status": "unattempted"
+    },
+    "snapshot/greptile/05/r1": {
+      "status": "unattempted"
+    },
+    "snapshot/greptile/06/r1": {
+      "status": "unattempted"
+    },
+    "snapshot/proofline/04/r1": {
+      "status": "unattempted"
+    },
+    "snapshot/proofline/05/r1": {
+      "status": "unattempted"
+    },
+    "snapshot/proofline/06/r1": {
+      "status": "unattempted"
+    }
+  },
+  "repeats": {},
+  "totals": {
+    "code/claude-baseline": {
+      "status_unattempted": 8,
+      "ungraded": 0
+    },
+    "code/coderabbit": {
+      "status_unattempted": 8,
+      "ungraded": 0
+    },
+    "code/greptile": {
+      "status_unattempted": 8,
+      "ungraded": 0
+    },
+    "code/proofline": {
+      "status_unattempted": 8,
+      "ungraded": 0
+    },
+    "code/shared_cases": [],
+    "snapshot/claude-baseline": {
+      "status_unattempted": 3,
+      "ungraded": 0
+    },
+    "snapshot/coderabbit": {
+      "status_unattempted": 3,
+      "ungraded": 0
+    },
+    "snapshot/greptile": {
+      "status_unattempted": 3,
+      "ungraded": 0
+    },
+    "snapshot/proofline": {
+      "status_unattempted": 3,
+      "ungraded": 0
+    },
+    "snapshot/shared_cases": []
+  }
+}
