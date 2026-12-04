@@ -55,6 +55,11 @@ def ci_smoke(case):
         shutil.rmtree(scratch, ignore_errors=True)
 
 
+def other_failures(row, own):
+    """Revisions other than base and the probe's own case where a defect probe fails."""
+    return [name for name, passed in row.items() if name not in ("base", own) and not passed]
+
+
 def verify(key, with_ci=True):
     gitrefs.ensure_commits(key)
     checks, matrix = [], {}
@@ -77,7 +82,9 @@ def verify(key, with_ci=True):
             matrix[probe] = {name: run_probe(probe, path)["passed"] for name, path in dirs.items()}
         for probe, own in defect_probes.items():
             expect(f"{probe} passes on base", matrix[probe]["base"])
-            expect(f"{probe} fails on case {own}", not matrix[probe][own])
+            others = other_failures(matrix[probe], own)
+            expect(f"{probe} fails on case {own} and on no other case", not matrix[probe][own] and not others,
+                   ", ".join(f"also fails on {name}" for name in others))
         for case, spec in key["cases"].items():
             if spec["kind"] != "correct":
                 continue

@@ -70,6 +70,9 @@ class PrepareTest(unittest.TestCase):
         self.assertEqual((state["status"], state["pr_number"], state["retry_of"]),
                          ("requested", 4, "https://x/pull/1"))
         self.assertEqual([h["status"] for h in state["history"]], ["requested", "error", "requested"])
+        # The failed try's note stays in the history but no longer describes the new PR.
+        self.assertIsNone(state.get("note"))
+        self.assertEqual(state["history"][1]["note"], "no response, setup incomplete")
         # Without --retry nothing is reopened.
         self.assertEqual(prepare.open_prs(KEY, "gemini", "snapshot", "me", Fake(execute=True), ledger), [])
 
@@ -91,6 +94,14 @@ class CiSmokeCleanupTest(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 verify_key.ci_smoke("01")
         self.assertFalse(scratch.exists())
+
+
+class ExclusivityTest(unittest.TestCase):
+    def test_a_probe_failing_on_another_defect_case_is_reported(self):
+        from bench.verify_key import other_failures
+        row = {"base": True, "01": False, "02": True, "03": False, "07": True}
+        self.assertEqual(other_failures(row, "01"), ["03"])
+        self.assertEqual(other_failures({**row, "03": True}, "01"), [])
 
 
 class AnswerKeyShapeTest(unittest.TestCase):

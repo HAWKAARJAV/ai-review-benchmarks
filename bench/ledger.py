@@ -52,7 +52,8 @@ class Ledger:
         state = {}
         for event in self.events():
             merged = state.setdefault(event["attempt"], {**parse_id(event["attempt"]), "history": []})
-            merged["history"].append({"at": event["at"], "status": event.get("status")})
+            merged["history"].append({"at": event["at"], "status": event.get("status"),
+                                     **({"note": event["note"]} if event.get("note") else {})})
             merged.update({k: v for k, v in event.items() if k not in ("attempt",)})
         return state
 

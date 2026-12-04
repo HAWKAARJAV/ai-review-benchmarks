@@ -94,6 +94,13 @@ class CollectTest(unittest.TestCase):
             collect.collect(self.ledger, gh, at=AFTER, echo=lambda *_: None, force=True)
             self.assertEqual(self.ledger.attempts()["code/p/01/r1"]["status"], "completed")
 
+    def test_null_edit_node_is_skipped(self):
+        posted = __import__("bench.prepare", fromlist=["pr_body"]).pr_body("01", "code")
+        edits = [None, {"editedAt": "2026-12-05T10:02:00Z", "editor": {"login": "reviewer-app"}}]
+        gh = FakeGh(body=posted + "\nSummary from the reviewer", edits=edits)
+        collect.collect(self.ledger, gh, at=AFTER, echo=lambda *_: None)
+        self.assertEqual(self.ledger.attempts()["code/p/01/r1"]["status"], "completed")
+
     def test_check_run_output_is_captured(self):
         run = {"id": 9, "app": {"slug": "reviewer-app"}, "started_at": "2026-12-05T10:01:00Z",
                "completed_at": "2026-12-05T10:03:00Z", "html_url": "u",

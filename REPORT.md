@@ -69,7 +69,7 @@ Proofline, case 04, concurrent-upgrade race:
 
 * **The answer key is code.** 25 checks run on every build: each pinned commit equals its patch, each
   defect probe passes on base and fails only on its own case, and the claim probes for 07 and 08 pass.
-* **52 unit tests** cover the ledger, the collector, claim extraction, label validation and scoring.
+* **58 unit tests** cover the ledger, the collector, claim extraction, label validation and scoring.
   I broke the scoring rule and the time-window rule on purpose, and the tests caught both.
 * **A fresh clone found a real bug:** the baseline read pinned commits that a fresh clone does not
   have yet. It is fixed and tested.

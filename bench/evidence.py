@@ -22,6 +22,14 @@ def fence(text):
     return f"{ticks}markdown\n{text.rstrip()}\n{ticks}"
 
 
+def current_note(state):
+    """The note that applies to the current try: one recorded after the latest request."""
+    history = state.get("history") or []
+    last_request = max((i for i, h in enumerate(history) if h.get("status") == "requested"), default=-1)
+    notes = [h["note"] for h in history[last_request + 1:] if h.get("note")]
+    return notes[-1] if notes else None
+
+
 def page_name(attempt):
     condition, provider, case, rep = attempt.split("/")
     return f"{condition}/{provider}/{case}-{rep}.md"
@@ -31,11 +39,14 @@ def render_attempt(attempt, state, raw, claims, labels_by_claim, cell):
     lines = [f"# {attempt}", ""]
     status = state.get("status", "unattempted")
     rows = [("Status", f"`{status}`" + (f", scored `{cell['outcome']}`" if cell and cell.get("outcome") else ""))]
-    if state.get("note"):
-        rows.append(("Note", state["note"]))
+    note = current_note(state)
+    if note:
+        rows.append(("Note", note))
     if raw:
         pr = raw.get("pr") or {}
-        rows += [("Pull request", f"[{pr.get('url', '').split('github.com/')[-1]}]({pr.get('url')}) (in the reviewer's private repository)"),
+        url = pr.get("url")
+        rows += [("Pull request", f"[{url.split('github.com/')[-1]}]({url}) (in the reviewer's private repository)"
+                  if url else "none (API attempt)"),
                  ("Head commit", f"`{(pr.get('head_sha') or '')[:7]}`"),
                  ("Opened", pr.get("created_at", "")),
                  ("Collected", raw.get("collected_at", "")),
@@ -43,6 +54,11 @@ def render_attempt(attempt, state, raw, claims, labels_by_claim, cell):
     if state.get("retry_of"):
         rows.append(("Retry of", state["retry_of"]))
     lines += ["| | |", "| --- | --- |"] + [f"| {k} | {v} |" for k, v in rows] + [""]
+    history = state.get("history") or []
+    if len(history) > 1:
+        lines += ["<details><summary>Ledger history</summary>", "", "| At | Status | Note |", "| --- | --- | --- |"]
+        lines += [f"| {h.get('at', '')} | {h.get('status') or ''} | {h.get('note', '')} |" for h in history]
+        lines += ["", "</details>", ""]
     if not raw:
         lines.append("No review payload was collected for this attempt.")
         return "\n".join(lines) + "\n"
@@ -59,7 +75,7 @@ def render_attempt(attempt, state, raw, claims, labels_by_claim, cell):
         lines += [f"### {item['kind'].replace('_', ' ')} by {item['author']}{where}", "",
                   f"Claim `{claim['claim_id']}` · {item.get('created_at', '')}"
                   + (f" · [original]({item['url']})" if item.get("url") else "")
-                  + (" · edited after the window (only the in-window text is scored)" if claim.get("edited_after_window") else ""), ""]
+                  + (" · edited after the window; graded as collected, including the later edit" if claim.get("edited_after_window") else ""), ""]
         for row in labels_by_claim.get(claim["claim_id"], []):
             defect = f" `{row['defect']}`" if row.get("defect") else ""
             lines.append(f"- **{row['label']}**{defect}: {row['reason']}")
@@ -99,6 +115,7 @@ def write(attempts, claims_by_attempt, labels, cells):
     if EVIDENCE.exists():
         for old in EVIDENCE.rglob("*.md"):
             old.unlink()
+    EVIDENCE.mkdir(parents=True, exist_ok=True)
     shown = {a: s for a, s in attempts.items() if s.get("status") != "unattempted"}
     for attempt, state in shown.items():
         path = EVIDENCE / page_name(attempt)

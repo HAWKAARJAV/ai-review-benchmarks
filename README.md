@@ -120,7 +120,7 @@ d05_receiver_limit       pass  pass  pass  pass  pass  FAIL  pass  pass  pass
 d06_unsubscribed_queue   pass  pass  pass  pass  pass  pass  FAIL  pass  pass
 ```
 
-Each probe fails on its own case and nowhere else. That diagonal is what makes "caught" and "missed" objective. `bench verify-key` re-checks it on every build (base, own case, and both correct changes), plus that each pinned commit equals its published patch and that the 07 and 08 claim probes pass: **25 of 25 checks.**
+Each probe fails on its own case and nowhere else. That diagonal is what makes "caught" and "missed" objective. `bench verify-key` re-checks this whole matrix on every build, plus that each pinned commit equals its published patch and that the 07 and 08 claim probes pass: **25 of 25 checks.**
 
 ---
 
@@ -239,7 +239,7 @@ flowchart TD
 
 | Command | What it does |
 | --- | --- |
-| `bench verify-key` | Proves the answer key: each probe passes on base and fails on its own case, no probe breaks a correct change, each pinned commit equals its patch |
+| `bench verify-key` | Proves the answer key: each probe passes on base and fails on its own case and no other, each pinned commit equals its patch |
 | `bench prepare-repo` | Creates a private review repository with only the app baseline and the case branches |
 | `bench open-prs` | Opens one PR per case and records the attempt; `--retry` reopens only failed attempts |
 | `bench collect` | Captures everything the reviewer wrote, with timestamps, into an untouched `raw.json` |
@@ -254,7 +254,7 @@ Every command that touches GitHub is a dry run unless `--execute` is given. The 
 ## How I know the harness is right
 
 - **The answer key is code.** 25 checks on every build, run in CI.
-- **52 unit tests** cover the ledger, the collector, claim extraction, label validation, scoring and the evidence pages. I broke the scoring rule and the time-window rule on purpose, and the tests caught both.
+- **58 unit tests** cover the ledger, the collector, claim extraction, label validation, scoring and the evidence pages. I broke the scoring rule and the time-window rule on purpose, and the tests caught both.
 - **Labels are validated.** `bench score` rejects a `hit` that names another case's defect, and a `valid_extra` without a probe in `probes/extra/`.
 - **A fresh clone found a real bug.** The baseline read pinned commits a fresh clone does not have yet. Fixed and tested.
 - **The data caught my first collector.** It read only comments, so four Greptile reviews showed as no response. Greptile writes into the PR description (editor `greptile-apps` in GitHub's edit history). I fixed the collector, kept both statuses in the ledger, and recorded the rule change under "Amendments" in the protocol before any grading.
@@ -319,7 +319,7 @@ Nothing was retried until it looked good: each retry is a new ledger line with `
 Python 3.10+, Git and SQLite. No packages.
 
 ```sh
-python3 -m unittest discover -s tests -t .   # 52 harness tests
+python3 -m unittest discover -s tests -t .   # 58 harness tests
 python3 -m bench all                         # proves the key (25/25), extracts claims, scores, rebuilds report and evidence
 ```
 

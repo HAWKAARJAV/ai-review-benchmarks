@@ -36,7 +36,7 @@ def normalize_github(pr, reviews, review_comments, issue_comments,
     items = []
     # Some reviewers (e.g. Greptile) write their summary into the PR description.
     # GitHub keeps who edited it; anything added by someone other than the owner counts.
-    edits = sorted((e for e in body_edits if e.get("editor")), key=lambda e: e["editedAt"])
+    edits = sorted((e for e in body_edits if e and e.get("editor")), key=lambda e: e["editedAt"])
     owner = pr["base"]["repo"]["owner"]["login"]
     reviewer_edits = [e for e in edits if e["editor"]["login"] != owner]
     if reviewer_edits and original_body is not None:

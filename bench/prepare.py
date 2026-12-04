@@ -90,6 +90,6 @@ def open_prs(key, provider, condition, owner, runner, ledger, repeat=1, retry=Fa
             ledger.record(attempt, status="requested", repo=repo, pr_url=url,
                           pr_number=int(url.rstrip("/").split("/")[-1]),
                           base_sha=key["base"]["sha"], head_sha=key["cases"][case]["sha"],
-                          trigger="pr_opened", retry_of=retry_of)
+                          trigger="pr_opened", retry_of=retry_of, note=None)
         opened.append(attempt)
     return opened
