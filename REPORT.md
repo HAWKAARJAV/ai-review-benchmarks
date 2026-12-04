@@ -91,8 +91,8 @@ Proofline, case 04, concurrent-upgrade race:
 | Provider | What happened |
 | --- | --- |
 | CodeRabbit | Trial plan: 10 included reviews per hour. The 11th used usage-based billing ($0.25, waived). |
-| Gemini Code Assist | No activity of any kind on 11 PRs, or on 11 fresh PRs after the install was confirmed. Recorded as `error`, then `no_response`. |
-| Greptile `snapshot` | Same as Gemini on its 3 PRs, while the same account reviewed the `code` repository within two minutes. |
+| Gemini Code Assist | No activity of any kind on 11 PRs, or on 11 fresh PRs after the install was confirmed. The GitHub installation lists both run repositories, and an explicit `/gemini review` comment on one PR got no reply within 4 minutes (diagnostic only, not scored). Its install page says the app needs Google Cloud setup, which was not completed. Recorded as `error`, then `no_response`. |
+| Greptile `snapshot` | Same as Gemini on its 3 PRs, while the same account reviewed the `code` repository within two minutes. Greptile's dashboard lists only `rb-greptile-code`, so the `snapshot` repository was never connected on Greptile's side. |
 | Claude baseline | Implemented and unit-tested, not run: no Console credits. Recorded as `unattempted`. |
 
 ## Limitations that could change the conclusion
