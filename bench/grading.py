@@ -3,11 +3,20 @@
 import hashlib
 import json
 import random
+import re
 from pathlib import Path
 
 from bench.config import BLIND_SEED, LABELS, ROOT
 from bench.ledger import parse_id
 from bench.match import suggest
+
+
+REDACT = re.compile(r"(greptile|proofline|coderabbit|code ?rabbit|gemini)[\w.-]*", re.I)
+
+
+def redact(text):
+    """Hide provider names and domains. Formatting can still reveal a provider."""
+    return REDACT.sub("[reviewer]", text)
 
 
 def blind_code(provider, seed=BLIND_SEED):
@@ -21,7 +30,7 @@ def grade_sheet(claims, key, seed=BLIND_SEED, with_suggestions=False):
         meta = parse_id(claim["attempt"])
         row = {"claim_id": claim["claim_id"], "case": meta["case"], "condition": meta["condition"],
                "reviewer": blind_code(meta["provider"], seed), "path": claim.get("path"),
-               "line": claim.get("line"), "body": claim["body"]}
+               "line": claim.get("line"), "body": redact(claim["body"])}
         if with_suggestions:
             row["suggested"] = suggest(claim, key["cases"][meta["case"]])
         rows.append(row)

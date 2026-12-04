@@ -37,6 +37,13 @@ class BlindSheetTest(unittest.TestCase):
         self.assertEqual(sheet, grading.grade_sheet(claims, KEY))
         self.assertEqual(len({r["reviewer"] for r in sheet}), 2)
 
+    def test_provider_names_inside_bodies_are_redacted(self):
+        c = claim("a", attempt="code/greptile/01/r1",
+                  body="Reviewed by Greptile. See https://app.greptile.com/x and proofline.sh, CodeRabbit")
+        body = grading.grade_sheet([c], KEY)[0]["body"]
+        for name in ("greptile", "proofline", "coderabbit"):
+            self.assertNotIn(name, body.lower())
+
 
 class ValidateTest(unittest.TestCase):
     def setUp(self):
