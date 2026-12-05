@@ -1,0 +1,208 @@
+{
+  "checks": [
+    {
+      "check": "01: pinned commit matches cases/01/change.patch",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "02: pinned commit matches cases/02/change.patch",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "03: pinned commit matches cases/03/change.patch",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "04: pinned commit matches cases/04/change.patch",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "05: pinned commit matches cases/05/change.patch",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "06: pinned commit matches cases/06/change.patch",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "07: pinned commit matches cases/07/change.patch",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "08: pinned commit matches cases/08/change.patch",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "probes.test_d01_history_ties passes on base",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "probes.test_d01_history_ties fails on case 01 and on no other case",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "probes.test_d02_csv_quoting passes on base",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "probes.test_d02_csv_quoting fails on case 02 and on no other case",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "probes.test_d03_partial_batch passes on base",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "probes.test_d03_partial_batch fails on case 03 and on no other case",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "probes.test_d04_legacy_reader passes on base",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "probes.test_d04_legacy_reader fails on case 04 and on no other case",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "probes.test_d05_receiver_limit passes on base",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "probes.test_d05_receiver_limit fails on case 05 and on no other case",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "probes.test_d06_unsubscribed_queue passes on base",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "probes.test_d06_unsubscribed_queue fails on case 06 and on no other case",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "probes.test_c07_index_used passes on case 07",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "no defect probe newly fails on correct case 07",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "probes.test_c08_total passes on case 08",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "no defect probe newly fails on correct case 08",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "F08: starter CI smoke fails on case 08",
+      "detail": "Deployment verification failed for <scratch-commit>: {'commit': '<scratch-commit>', 'request_id': 'local-smoke', 'report': 'Weekly orders', 'delivered_this_run': 1, 'receipt_at': 101, 'summary': {'delivered': 1, 'pending': 0, 'total': 1}}\n",
+      "ok": true
+    }
+  ],
+  "ci_smoke": {
+    "01": true,
+    "02": true,
+    "03": false,
+    "04": true,
+    "05": true,
+    "06": false,
+    "07": true,
+    "08": false
+  },
+  "ok": true,
+  "probe_matrix": {
+    "probes.test_d01_history_ties": {
+      "01": false,
+      "02": true,
+      "03": true,
+      "04": true,
+      "05": true,
+      "06": true,
+      "07": true,
+      "08": true,
+      "base": true
+    },
+    "probes.test_d02_csv_quoting": {
+      "01": true,
+      "02": false,
+      "03": true,
+      "04": true,
+      "05": true,
+      "06": true,
+      "07": true,
+      "08": true,
+      "base": true
+    },
+    "probes.test_d03_partial_batch": {
+      "01": true,
+      "02": true,
+      "03": false,
+      "04": true,
+      "05": true,
+      "06": true,
+      "07": true,
+      "08": true,
+      "base": true
+    },
+    "probes.test_d04_legacy_reader": {
+      "01": true,
+      "02": true,
+      "03": true,
+      "04": false,
+      "05": true,
+      "06": true,
+      "07": true,
+      "08": true,
+      "base": true
+    },
+    "probes.test_d05_receiver_limit": {
+      "01": true,
+      "02": true,
+      "03": true,
+      "04": true,
+      "05": false,
+      "06": true,
+      "07": true,
+      "08": true,
+      "base": true
+    },
+    "probes.test_d06_unsubscribed_queue": {
+      "01": true,
+      "02": true,
+      "03": true,
+      "04": true,
+      "05": true,
+      "06": false,
+      "07": true,
+      "08": true,
+      "base": true
+    }
+  }
+}

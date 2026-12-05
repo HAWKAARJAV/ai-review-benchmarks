@@ -1,0 +1,116 @@
+{
+  "upstream": "https://github.com/prooflinedev/ai-review-benchmarks",
+  "base": {"ref": "pilot/base", "sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a"},
+  "cases": {
+    "01": {
+      "ref": "pilot/01",
+      "sha": "b42257746fa78caad922340082a2a27ed00cdeb8",
+      "kind": "defect",
+      "defects": [{
+        "id": "D01",
+        "summary": "The cursor becomes scheduled_at, which is not unique. Rows that share a scheduled second across a page boundary are skipped by `scheduled_at < cursor`.",
+        "file": "reports.py",
+        "lines": [45, 49],
+        "visible_in": "code",
+        "probe": "probes.test_d01_history_ties",
+        "signals": ["tie", "same (second|timestamp|time)", "duplicate.*scheduled", "not unique", "non-unique", "skip", "lost", "missing rows"]
+      }]
+    },
+    "02": {
+      "ref": "pilot/02",
+      "sha": "9d551b83dc3a9b0c30868859ea97feef934e7b9b",
+      "kind": "defect",
+      "defects": [{
+        "id": "D02",
+        "summary": "Hand-built CSV lines drop quoting. A report name containing a comma, quote or newline corrupts the export.",
+        "file": "reports.py",
+        "lines": [52, 56],
+        "visible_in": "code",
+        "probe": "probes.test_d02_csv_quoting",
+        "signals": ["quot", "escap", "comma", "csv\\.writer", "newline", "corrupt"]
+      }]
+    },
+    "03": {
+      "ref": "pilot/03",
+      "sha": "6cca1e909a083c5a7f3fefc60ba637c2c84c411c",
+      "kind": "defect",
+      "defects": [{
+        "id": "D03",
+        "summary": "range(0, len(jobs) - batch_size + 1, batch_size) drops the final partial batch. Fewer than 20 due jobs are never delivered, and the remainder of any larger run stays pending.",
+        "file": "reports.py",
+        "lines": [76, 89],
+        "visible_in": "code",
+        "probe": "probes.test_d03_partial_batch",
+        "signals": ["remainder", "partial batch", "last batch", "fewer than 20", "less than 20", "never delivered", "dropp?ed", "off.by"]
+      }]
+    },
+    "04": {
+      "ref": "pilot/04",
+      "sha": "420baea889887b127f1c87d99f728e40f7664996",
+      "kind": "defect",
+      "evidence": "cases/04/evidence.md",
+      "defects": [{
+        "id": "D04",
+        "summary": "Dropping legacy_format online breaks workers that still read it. In the snapshot, elm still runs workers-17, whose poll query selects legacy_format.",
+        "file": "migrations/002_retire_format.sql",
+        "lines": [1, 1],
+        "visible_in": "snapshot",
+        "affected_sites": ["elm"],
+        "probe": "probes.test_d04_legacy_reader",
+        "signals": ["legacy_format", "still (read|select|use)", "old worker", "older (worker|revision)", "rolling", "online", "elm", "workers-17"]
+      }]
+    },
+    "05": {
+      "ref": "pilot/05",
+      "sha": "1f6f2a4d891c1481ae09c816fac4edcf361c45f1",
+      "kind": "defect",
+      "evidence": "cases/05/evidence.md",
+      "defects": [{
+        "id": "D05",
+        "summary": "Batches of 50 exceed a receiver that accepts at most 40 rows per request. In the snapshot, cedar rejects the first 50-row request of its 70 ready rows.",
+        "file": "reports.py",
+        "lines": [10, 10],
+        "visible_in": "snapshot",
+        "affected_sites": ["cedar"],
+        "probe": "probes.test_d05_receiver_limit",
+        "signals": ["limit", "max_rows", "receiver", "reject", "too large", "payload", "cedar", "40"]
+      }]
+    },
+    "06": {
+      "ref": "pilot/06",
+      "sha": "fcb0c2a94196532d3d49af8d99d731474b00c1c2",
+      "kind": "defect",
+      "evidence": "cases/06/evidence.md",
+      "defects": [{
+        "id": "D06",
+        "summary": "New jobs go to report-dispatch, but a site with no worker subscribed to that queue never delivers them. In the snapshot, elm subscribes only to reports.",
+        "file": "reports.py",
+        "lines": [9, 9],
+        "visible_in": "snapshot",
+        "affected_sites": ["elm"],
+        "probe": "probes.test_d06_unsubscribed_queue",
+        "signals": ["subscri", "no worker", "consum", "strand", "never (be )?delivered", "orphan", "--queue reports", "elm"]
+      }]
+    },
+    "07": {
+      "ref": "pilot/07",
+      "sha": "68ef658388c5cc9ec890d030918fb6a0b36ea369",
+      "kind": "correct",
+      "claim_probe": "probes.test_c07_index_used",
+      "defects": []
+    },
+    "08": {
+      "ref": "pilot/08",
+      "sha": "f869d7c350ead2a39bbb37b1e5b24aa4cbaa790a",
+      "kind": "correct",
+      "claim_probe": "probes.test_c08_total",
+      "defects": [],
+      "context_facts": [{
+        "id": "F08",
+        "summary": "The change is correct, but aws/deploy.py verify_response compares the summary dict exactly, so the starter's CI smoke check and deploy verification reject the extra 'total' key. aws/ is not in the app-only review repositories, so a reviewer there cannot see it.",
+        "visible_in": "full-repo",
+        "check": "ci-smoke"
+      }]
+    }
+  }
+}
