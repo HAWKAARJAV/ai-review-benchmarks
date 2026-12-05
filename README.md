@@ -8,6 +8,7 @@ I ran **Proofline, Greptile and CodeRabbit** on the same eight pull requests, ea
 
 | Start here | |
 | --- | --- |
+| Walkthrough video (under 2 minutes) | [Google Drive](https://drive.google.com/file/d/1gWs5Rsgc20V3u1kZgYDPBTy3joIKlLT6/view?usp=sharing) |
 | The full write-up | [REPORT.md](REPORT.md) |
 | Every review, claim and label, readable in this repo | [evidence/](evidence/README.md) |
 | How to run and extend the harness | [BENCHMARK.md](BENCHMARK.md) |
